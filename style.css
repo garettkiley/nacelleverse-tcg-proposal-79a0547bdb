@@ -751,26 +751,237 @@ main{max-width:1160px;margin:0 auto;padding:18px 18px 54px;display:flex;flex-dir
 
 /* RESPONSIVE */
 @media (max-width:960px){
-  .cv-proof,.opp-split,.comic-wall-top,.comic-wall-bot,.anatomy,.hero-sku,.sub-skus,.tiein-grid,.op-dist-row,.op,.team-row,.adv-row,.deal-split,.roadmap{grid-template-columns:1fr}
+  .cv-proof,.opp-split,.comic-wall-top,.comic-wall-bot,.anatomy,.hero-sku,.sub-skus,.tiein-grid,.op-dist-row,.op,.team-row,.adv-row,.deal-split{grid-template-columns:1fr}
+  .roadmap{grid-template-columns:repeat(2,1fr)}
   .gal{grid-template-columns:repeat(2,1fr)}
-  .rarity-bar,.stairs{grid-template-columns:repeat(2,1fr)}
-  .econ-strip{flex-direction:column}
-  .ec-arr{justify-content:center;transform:rotate(90deg)}
-  .fan{height:270px}
-  .fan .c{width:155px}
+  .rarity-bar{grid-template-columns:repeat(2,1fr)}
+  .rarity-bar .rb:last-child{grid-column:1/-1}
+  .econ-strip{flex-direction:column;gap:6px}
+  .ec-arr{justify-content:center;transform:rotate(90deg);font-size:15px;line-height:1;padding:0}
   .band-in{max-width:100%}
+  .anat-card{max-width:290px;margin:0 auto}
 }
-@media (max-width:600px){
+
+@media (max-width:768px){
+  /* Sleek single-row scrollable topnav */
+  .topnav{padding:0 10px;height:48px;gap:10px;flex-wrap:nowrap}
+  .topnav .brand{gap:6px;flex-shrink:0}
+  .topnav .brand img{height:24px}
   .topnav .ttl{display:none}
-  .topnav nav a{font-size:11.5px;padding:5px 7px}
-  main{padding:10px 10px 36px;gap:18px}
-  .cv-top,.pb{padding:16px 14px}
-  .ph{padding:14px 16px;min-height:92px}
-  .ph h2{font-size:28px}
+  .topnav nav{
+    display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;gap:4px;padding:4px 0;justify-content:flex-start;flex:1;
+  }
+  .topnav nav::-webkit-scrollbar{display:none}
+  .topnav nav a{
+    flex-shrink:0;white-space:nowrap;font-size:11.5px;padding:5px 9px;
+    border-radius:4px;background:rgba(255,255,255,.05);
+  }
+  .topnav nav a.on{background:var(--gold);color:#050507}
+
+  main{padding:10px 8px 36px;gap:16px}
+  .pg{border-radius:10px}
+  .pb{padding:16px 14px 18px}
+  .sub{font-size:28px;line-height:1.02}
+  .lead{font-size:13.5px;margin-top:6px}
+
+  /* Page 1 Cover mobile overhaul */
+  .cv-top{padding:18px 14px 16px;min-height:auto;gap:14px}
+  .cv-top::after{
+    content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(180deg, rgba(6,6,10,.70) 0%, rgba(6,6,10,.86) 52%, rgba(6,6,10,.95) 100%);
+  }
+  .cv-bg-hero{width:54%;opacity:.62}
+  .cv-copy{padding:0;background:none;width:100%}
+  .kick{font-size:11px;letter-spacing:.12em;padding:4px 10px;line-height:1.3}
+  .cv-title{font-size:50px;margin-top:8px;line-height:.88}
+  .cv-title2{font-size:20px;line-height:1.12;margin-top:10px}
+  .cv-meta{font-size:13px;line-height:1.4;margin-top:6px}
+  .cv-logo{
+    width:100%;display:flex;flex-direction:row;align-items:center;
+    justify-content:space-between;gap:12px;padding:11px 14px;text-align:right;
+  }
+  .cv-logo .marks{margin-bottom:0;gap:10px}
+  .cv-logo img{height:28px}
+  .cv-logo .pf4{border-top:none;border-left:1px solid rgba(255,255,255,.16);padding-top:0;padding-left:12px;font-size:10px}
+  .cv-logo .pf4 b{font-size:14px}
+
+  .cv-proof{padding:12px 14px;gap:9px}
+  .pstat{padding:10px 12px;gap:11px}
+  .pstat b{font-size:32px}
+  .pstat span{font-size:12px}
+  .pquote{padding:11px 13px;gap:10px}
+  .pquote .qm{font-size:34px}
+  .pquote strong{font-size:14.5px;line-height:1.2}
+  .pquote span{font-size:10.5px;letter-spacing:.09em}
+
+  /* Swipeable horizontal scroll-snap card showcase on phone */
+  .arena{padding:14px 0 18px}
+  .arena-head{padding:0 14px;margin-bottom:10px;gap:8px;flex-wrap:wrap}
+  .nv-emblem{height:20px}
+  .nv-word{flex-wrap:wrap;justify-content:center;gap:4px 8px}
+  .nv-word b{font-size:22px}
+  .nv-word span{font-size:11px}
+  .fan{
+    display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    scroll-snap-type:x mandatory;gap:12px;height:auto;max-width:100%;
+    padding:6px 16px 12px;scrollbar-width:none;
+  }
+  .fan::-webkit-scrollbar{display:none}
+  .fan .c{
+    position:static!important;left:auto!important;top:auto!important;
+    transform:none!important;flex:0 0 212px;width:212px;
+    scroll-snap-align:center;filter:drop-shadow(0 12px 22px rgba(0,0,0,.8));
+  }
+  .fan .c:hover{transform:none!important}
+  .arena::after{
+    content:"SWIPE LEFT / RIGHT TO INSPECT ALL 5 CONCEPT CARDS  ·  TAP ANY CARD TO ZOOM";
+    display:block;text-align:center;margin-top:4px;padding:0 14px;
+    font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:11px;
+    letter-spacing:.12em;color:rgba(255,184,0,.85);
+  }
+
+  .solid-chips{padding:12px 14px;gap:7px;flex-direction:column;align-items:stretch}
+  .schip{text-align:center;font-size:12px;padding:7px 12px;letter-spacing:.1em}
+
+  /* Page headers (.ph) with razor-sharp contrast scrim on mobile */
+  .ph{min-height:84px;padding:12px 14px 12px 16px;gap:10px}
+  .ph::after{
+    content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+    background:linear-gradient(90deg, #07070b 0%, rgba(7,7,11,.94) 52%, rgba(7,7,11,.42) 78%, rgba(7,7,11,.10) 100%);
+  }
+  .ph-hero{width:56%;opacity:.88}
+  .ph-left{gap:10px;max-width:76%}
+  .ph-logo{height:22px;flex-shrink:0}
+  .ph-kicker{font-size:10.5px;letter-spacing:.14em}
+  .ph h2{font-size:25px;line-height:.98}
   .ph .tag{display:none}
-  .fan{height:215px}
-  .fan .c{width:118px}
+
+  /* Page 2 Opportunity */
+  .opp-copy p{font-size:13.5px}
+  .ec{padding:10px 12px}
+  .ec b{font-size:25px}
+  .wp{padding:10px 12px}
+  .ov-card img{height:165px}
+
+  /* Page 3 Comic Panels */
+  .comic-wall-top,.comic-wall-bot{gap:10px}
+  .cpanel{height:290px}
+  .cpanel-wide{height:205px}
+  .cp-body{padding:12px}
+  .cp-body h3{font-size:23px}
+  .cp-body p{font-size:12px}
+
+  /* Page 4 Contender Anatomy & 2-Up Card Gallery */
+  .anatomy{gap:14px;padding:14px}
+  .anat-card{max-width:255px}
+  .anat-notes h3{font-size:23px}
+  .an-item{padding:9px 11px;gap:10px}
+  .an-item b{font-size:14.5px}
+  .an-item p{font-size:12px}
   .gal{grid-template-columns:repeat(2,1fr);gap:10px;padding:10px}
-  .rarity-bar,.stairs{grid-template-columns:1fr}
-  .pf{flex-direction:column;text-align:center;gap:4px}
+  .gal .card figcaption{
+    flex-direction:column;align-items:flex-start;gap:4px;
+    padding:7px 8px 8px;font-size:12.5px;line-height:1.15;
+  }
+  .gal .card figcaption span{font-size:9.5px;padding:2px 6px;white-space:nowrap}
+  .rarity-bar{gap:7px}
+  .rb{padding:8px 9px}
+  .rb b{font-size:13px}
+  .rb span{font-size:11px}
+
+  /* Page 5 Products */
+  .hero-sku{border-width:1.5px}
+  .hsku-vis{min-height:205px;padding:44px 12px 10px}
+  .hsku-vis img{max-height:205px}
+  .hsku-badge{
+    top:10px;left:10px;right:auto;max-width:calc(100% - 20px);
+    font-size:10px;letter-spacing:.08em;padding:4px 9px;
+  }
+  .hsku-info{padding:14px}
+  .hsku-info h3{font-size:30px}
+  .hsku-info p{font-size:13px}
+  .hsku-specs{gap:7px;margin-top:12px}
+  .hsku-specs div{padding:8px 6px}
+  .hsku-specs b{font-size:26px}
+  .hsku-specs span{font-size:9.5px}
+  .ssku .shot{height:175px;padding:8px}
+  .ssku .b{padding:12px}
+  .ssku h4{font-size:22px}
+
+  /* Page 6 Tie-Ins & Clean Stacked OP Steps (NO empty vertical voids!) */
+  .tiein-grid{gap:10px}
+  .ti{padding:13px}
+  .ti h3{font-size:20px}
+  .ti p{font-size:12.5px}
+  .stairs-wrap,.dist-box{padding:14px}
+  .stairs{grid-template-columns:1fr;gap:8px;align-items:stretch}
+  .st,.st.s1,.st.s2,.st.s3,.st.s4{
+    min-height:auto!important;justify-content:flex-start!important;
+    padding:12px 14px!important;
+    border-top:1px solid rgba(255,255,255,.10);
+    border-left:4px solid var(--cyan);
+  }
+  .st.s3{border-left-color:var(--red)}
+  .st.s4{border-left-color:var(--gold);border-color:rgba(255,184,0,.45);border-left-width:4px}
+  .st h4{font-size:17px}
+  .st p{font-size:12px}
+
+  /* Page 7 Team & Logos */
+  .op{gap:12px}
+  .op .hero{padding:16px 14px;position:relative;overflow:hidden}
+  .op .hero::after{
+    content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(180deg, rgba(16,10,16,.80) 0%, rgba(12,12,18,.90) 100%);
+  }
+  .op .hero-in{position:relative;z-index:2}
+  .op .big{font-size:46px}
+  .op h4{font-size:19px}
+  .op p{font-size:12.5px}
+  .ledger{padding:14px}
+  .mem{padding:13px}
+  .mem h4{font-size:21px}
+  .mem p{font-size:12.5px}
+  .adv{padding:11px 13px;font-size:12.5px}
+  .prail-wrap{padding:13px 12px}
+  .prail{gap:12px 16px}
+  .prail img{height:21px}
+
+  /* Page 8 Pure Licensing, 2x2 Roadmap & Scrimmed CTA Band */
+  .deal-split{gap:11px}
+  .dcol{padding:15px 14px}
+  .dcol h3{font-size:23px}
+  .dcol li{font-size:12.5px}
+  .roadmap{grid-template-columns:repeat(2,1fr);gap:8px}
+  .rm{padding:11px 10px}
+  .rm b{font-size:14.5px;line-height:1.15}
+  .rm p{font-size:11.5px;line-height:1.34}
+  .band{padding:16px 14px}
+  .band::after{
+    content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(90deg, rgba(16,8,14,.94) 0%, rgba(14,10,18,.86) 64%, rgba(14,12,20,.55) 100%);
+  }
+  .band-hero{width:62%;opacity:.55}
+  .band-in{position:relative;z-index:2;max-width:100%}
+  .band .big{font-size:28px}
+  .band p{font-size:13.5px;line-height:1.38}
+
+  .contact{padding:14px;gap:12px}
+  .contact img{height:30px}
+  .contact .who{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 12px;width:100%}
+  .contact .mail{font-size:15.5px}
+  .pf{flex-direction:column;text-align:center;gap:3px;padding:10px 14px;font-size:10px}
+
+  /* Mobile Lightbox touch buttons */
+  .lb{padding:14px}
+  .lb .pv{left:10px;width:38px;height:38px;font-size:20px}
+  .lb .nx{right:10px;width:38px;height:38px;font-size:20px}
+  .lb .x{top:12px;right:12px;width:38px;height:38px;font-size:20px}
+}
+
+@media (max-width:385px){
+  .cv-title{font-size:44px}
+  .ph h2{font-size:22px}
+  .sub{font-size:25px}
+  .fan .c{flex:0 0 198px;width:198px}
 }
