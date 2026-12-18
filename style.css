@@ -1447,3 +1447,195 @@ section.pg { scroll-margin-top: 66px; }
   .ph h2 { font-size: 28px !important; }
   .cpanel .cp-art { height: 170px !important; }
 }
+
+/* ================= V4 AAA+ FLAGSHIP OVERHAUL ================= */
+.fan .c, .gcard, .gcard-v4, .chase-item-v4 { cursor: default !important; }
+.lb { display: none !important; }
+
+/* Page 4: 7-Card Playable Clash System Showcase (4 top + 3 centered bottom) */
+.gal-v4 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 22px;
+}
+.gcard-v4 {
+  width: calc(25% - 15px);
+  min-width: 240px;
+  margin: 0;
+  background: rgba(12, 16, 28, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 12px 12px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.gcard-v4:hover {
+  transform: translateY(-4px);
+  border-color: rgba(56, 232, 255, 0.42);
+}
+.gcard-v4 img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.72);
+  display: block;
+}
+.gcard-v4 figcaption {
+  margin-top: 11px;
+  text-align: center;
+}
+.gcard-v4 figcaption b {
+  display: block;
+  font-family: 'BC', sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+.gcard-v4 figcaption span {
+  display: block;
+  font-size: 12.5px;
+  color: #8fd9ff;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 2px;
+  font-weight: 700;
+}
+
+/* Page 4: Expanded 8-Variant Chase Showcase (4x2 Grid) */
+.chase-grid-8 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+.chase-item-v4 {
+  margin: 0;
+  background: rgba(8, 11, 20, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 15px;
+  padding: 10px 10px 13px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.chase-item-v4:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 201, 64, 0.55);
+}
+.chase-item-v4 img {
+  width: 100%;
+  height: auto;
+  border-radius: 11px;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.78);
+  display: block;
+}
+.chase-item-v4 figcaption {
+  margin-top: 10px;
+  text-align: center;
+}
+.chase-item-v4 figcaption b {
+  display: block;
+  font-family: 'BC', sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+.chase-item-v4 figcaption span {
+  display: block;
+  font-size: 12px;
+  color: #ffc940;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 2px;
+  font-weight: 700;
+}
+
+/* Page 6: Dedicated Full-Page Promo Tie-In Spread */
+.promo-spread {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 24px;
+}
+.pspread-row {
+  display: grid;
+  grid-template-columns: 1.38fr 1fr;
+  gap: 26px;
+  align-items: center;
+  background: linear-gradient(160deg, rgba(16, 22, 38, 0.9), rgba(9, 13, 22, 0.96));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  padding: 20px 24px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+.pspread-row.rev {
+  grid-template-columns: 1fr 1.38fr;
+}
+.pspread-row.rev .pspread-vis {
+  order: 2;
+}
+.pspread-row.rev .pspread-copy {
+  order: 1;
+}
+.pspread-vis img {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  display: block;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+}
+.pspread-copy h3 {
+  font-family: 'Bebas', sans-serif;
+  font-size: 36px;
+  line-height: 1.02;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  margin: 8px 0 12px;
+}
+.pspread-copy p {
+  font-size: 15.5px;
+  line-height: 1.62;
+  color: #dce4f5;
+  margin: 0 0 16px;
+}
+.pspread-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pspread-tags span {
+  font-family: 'BC', sans-serif;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+/* Page 7: Centered "Our team has worked with" over the 15-brand logo wall */
+.prail-k.centered-k {
+  text-align: center !important;
+  width: 100% !important;
+  display: block !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+@media (max-width: 960px) {
+  .gcard-v4 { width: calc(50% - 10px); min-width: 0; }
+  .chase-grid-8 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pspread-row, .pspread-row.rev { grid-template-columns: 1fr; }
+  .pspread-row.rev .pspread-vis { order: 0; }
+  .pspread-row.rev .pspread-copy { order: 0; }
+}
