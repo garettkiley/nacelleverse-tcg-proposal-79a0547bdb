@@ -251,7 +251,7 @@ figcaption span{display:block;font-size:14px;color:var(--muted);margin-top:2px}
   .cols3{margin-top:44px;padding-top:28px}
   .worlds{grid-template-columns:1fr;gap:32px;margin-top:36px}
   .cards7,.chase8{grid-template-columns:repeat(2,1fr);gap:28px 16px;margin-top:36px}
-  .cards7 figure:last-child{grid-column:1 / -1;width:calc(50% - 8px);justify-self:center}
+  .cards7 figure:last-of-type{grid-column:1 / -1;width:calc(50% - 8px);justify-self:center}
   figcaption b{font-size:18px}
   figcaption span{font-size:13px}
   .chase-head{margin-top:64px;padding-top:40px}
@@ -268,4 +268,100 @@ figcaption span{display:block;font-size:14px;color:var(--muted);margin-top:2px}
   .contact{grid-template-columns:1fr;gap:22px;padding:28px 22px}
   .contact>img{width:130px}
   .people{grid-template-columns:1fr 1fr}
+}
+
+/* ===== V6: CHARACTER CUTOUTS ===== */
+#universe,#cards,#promos,#licensing{position:relative;overflow:hidden}
+.cut{position:absolute;pointer-events:none;user-select:none;height:auto;z-index:1;filter:drop-shadow(0 22px 26px rgba(0,0,0,.45))}
+.ivory .cut{filter:drop-shadow(0 18px 22px rgba(40,30,10,.28))}
+.cut-garloo{right:max(24px,calc((100% - 1240px)/2 - 10px));top:64px;width:250px;transform:rotate(3deg)}
+.cut-barn-pair{position:absolute;right:max(8px,calc((100% - 1240px)/2 - 24px));bottom:96px;width:280px;height:260px;pointer-events:none;z-index:1}
+.cut-barn-pair .cut{position:absolute;bottom:-6px}
+.cut-barn-a{left:0;width:136px;transform:rotate(-4deg)}
+.cut-barn-b{right:0;width:142px;transform:rotate(3deg);z-index:2}
+.cards7-cut{position:relative;min-width:0;align-self:stretch}
+.cards7-cut .cut-bm{position:absolute;left:50%;bottom:-8px;width:112%;max-width:none;transform:translateX(-50%);z-index:1}
+#licensing .cut-barn-lic{right:max(20px,calc((100% - 1240px)/2 - 20px));top:70px;width:170px;transform:rotate(4deg)}
+#promos .cut-barn-promo{right:max(20px,calc((100% - 1240px)/2 - 10px));top:236px;width:150px;transform:rotate(-3deg)}
+#universe .wrap,#cards .wrap,#promos .wrap,#licensing .wrap{position:relative;z-index:2}
+
+@media (max-width:1180px){
+  .cut-garloo{width:190px;top:56px}
+  .cut-barn-pair{width:320px;height:270px}
+  .cut-barn-a{width:150px}.cut-barn-b{width:160px}
+  #promos .cut-barn-promo,#licensing .cut-barn-lic{width:140px}
+}
+@media (max-width:1000px){
+  .cut-garloo,#promos .cut-barn-promo,#licensing .cut-barn-lic{display:none}
+  .cut-barn-pair{position:relative;right:auto;bottom:auto;width:100%;height:230px;margin:36px auto 0;max-width:360px}
+  .cut-barn-pair .cut{bottom:0}
+  .cut-barn-a{left:8%;width:150px}.cut-barn-b{right:8%;width:160px}
+  #universe{padding-bottom:40px}
+  .cards7-cut{height:auto;aspect-ratio:auto;display:flex;justify-content:center;padding-top:8px}
+  .cards7-cut .cut-bm{position:relative;left:auto;bottom:auto;transform:none;width:min(78%,320px)}
+}
+
+/* ===== V6: MOBILE CUTOUT PLACEMENT ===== */
+@media (max-width:1000px){
+  .cut-barn-pair{margin:28px auto 0}
+  #universe{padding-bottom:28px}
+}
+@media (max-width:1100px) and (min-width:769px){
+  .cards7-cut{grid-column:span 2}
+}
+@media (max-width:768px){
+  .cut-barn-pair{height:210px;margin:24px auto 0;max-width:320px}
+  .cut-barn-a{left:10%;width:132px}.cut-barn-b{right:10%;width:142px}
+  #universe{padding-bottom:20px}
+  .cards7-cut{grid-column:1 / -1;width:100%;justify-content:center;align-items:flex-end;padding:4px 0 0;margin-top:-4px}
+  .cards7-cut .cut-bm{width:min(60%,230px);margin:0 auto}
+  .chase-head{margin-top:40px}
+}
+
+/* ===== V6: MOTION ===== */
+/* Cover fan: idle float uses margin so it composes with the fan transforms */
+@keyframes fanFloat{0%,100%{margin-bottom:0}50%{margin-bottom:12px}}
+.fan .f{animation:fanFloat 6.4s ease-in-out infinite;transition:transform .55s cubic-bezier(.2,.8,.2,1),translate .55s cubic-bezier(.2,.8,.2,1),filter .4s ease}
+.fan .f2{animation-duration:7.1s;animation-delay:-1.6s}
+.fan .f3{animation-duration:6.8s;animation-delay:-3.1s}
+.fan .f4{animation-duration:7.4s;animation-delay:-2.2s}
+.fan .f5{animation-duration:6.1s;animation-delay:-4.3s}
+@media (hover:hover) and (pointer:fine){
+  .fan:hover .f1{transform:translateX(-124%) rotate(-19deg);translate:0 -16px}
+  .fan:hover .f2{transform:translateX(-90%) rotate(-9.5deg);translate:0 -26px}
+  .fan:hover .f3{transform:translateX(-50%) translateY(-14px);translate:0 -36px}
+  .fan:hover .f4{transform:translateX(-10%) rotate(9.5deg);translate:0 -26px}
+  .fan:hover .f5{transform:translateX(24%) rotate(19deg);translate:0 -16px}
+  .fan .f:hover{filter:drop-shadow(0 34px 46px rgba(0,0,0,.65)) brightness(1.05);z-index:8}
+}
+
+/* 3D tilt + foil sheen on concept and chase cards */
+.tilt{position:relative;display:block;border-radius:4.5%/3.2%;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.tilt > img{transition:filter .4s ease}
+.sheen{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s ease;mix-blend-mode:screen;
+  background:
+    radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.42) 0%,rgba(255,255,255,.14) 18%,rgba(255,255,255,0) 46%),
+    linear-gradient(115deg,rgba(255,90,160,0) calc(var(--mx,50%) - 38%),rgba(255,120,190,.16) calc(var(--mx,50%) - 18%),rgba(120,220,255,.18) var(--mx,50%),rgba(255,230,140,.16) calc(var(--mx,50%) + 18%),rgba(150,255,190,0) calc(var(--mx,50%) + 38%));
+}
+.tilt.is-tilting{transition:transform .08s linear}
+.tilt.is-tilting .sheen{opacity:1}
+@media (hover:hover) and (pointer:fine){
+  .tilt:hover > img{filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+}
+@keyframes sheenDrift{0%{background-position:0% 0%,0% 0%}50%{background-position:100% 100%,100% 0%}100%{background-position:0% 0%,0% 0%}}
+@media (hover:none){
+  .sheen{opacity:.32;background-size:220% 220%,260% 100%;animation:sheenDrift 7s ease-in-out infinite}
+}
+
+/* Scroll reveals: hidden state only applies once JS marks the document */
+html.rv-on .rv{opacity:0;translate:0 26px;transition:opacity .75s ease var(--rvd,0s),translate .75s cubic-bezier(.2,.8,.2,1) var(--rvd,0s)}
+html.rv-on .rv.cut,html.rv-on .rv.cut-barn-pair{translate:0 18px}
+html.rv-on .rv.in{opacity:1;translate:0 0}
+.cut,.cut-barn-pair{will-change:translate}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .fan .f,.sheen{animation:none!important}
+  .fan .f,.tilt,.sheen,html.rv-on .rv{transition:none!important}
+  html.rv-on .rv{opacity:1!important;translate:0 0!important}
 }
