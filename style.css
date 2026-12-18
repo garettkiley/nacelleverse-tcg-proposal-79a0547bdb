@@ -36,7 +36,6 @@ img{max-width:100%;height:auto;display:block}
 .topnav{position:sticky;top:0;z-index:50;background:rgba(7,8,13,.90);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #222638}
 .topnav .in{max-width:var(--w);margin:0 auto;display:flex;align-items:center;gap:12px;padding:8px 16px}
 .topnav img.gp{height:28px;width:auto}
-.topnav img.nv{height:24px;width:auto;opacity:.92}
 .topnav .ttl{font:400 18px/1 Bebas;letter-spacing:.06em;color:#fff;white-space:nowrap}
 .topnav .ttl b{color:var(--gold);font-weight:400}
 .topnav nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
@@ -109,22 +108,22 @@ p{margin:0 0 10px}
 
 .proof{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:20px 34px 0;align-items:stretch}
 
-.arena{position:relative;z-index:1;margin:20px 34px 0;border-radius:14px;overflow:hidden;height:440px;background:radial-gradient(ellipse at 50% 115%,#2b1236 0%,#0f1426 48%,#080a12 85%);box-shadow:inset 0 0 0 1px #2a314a}
+.arena{position:relative;z-index:1;margin:20px 34px 0;border-radius:14px;overflow:hidden;height:445px;background:radial-gradient(ellipse at 50% 115%,#2b1236 0%,#0f1426 48%,#080a12 85%);box-shadow:inset 0 0 0 1px #2a314a}
 .arena .beam{position:absolute;top:-40px;width:190px;height:600px;background:linear-gradient(180deg,rgba(26,209,245,.20),rgba(242,190,53,.08) 45%,transparent 78%);filter:blur(8px);transform-origin:50% 0;mix-blend-mode:screen}
 .arena .b1{left:10%;animation:sweep 8s ease-in-out infinite}
 .arena .b2{right:10%;animation:sweep 8s ease-in-out infinite reverse}
 .arena .b3{left:50%;margin-left:-95px;width:190px;background:linear-gradient(180deg,rgba(255,224,122,.22),transparent 72%)}
 @keyframes sweep{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
 .arena-head{position:relative;z-index:6;display:flex;align-items:center;justify-content:center;gap:14px;padding-top:18px}
-.arena-head img.nv-emblem{height:64px;width:auto;filter:drop-shadow(0 6px 16px rgba(0,0,0,.75))}
+.arena-head img.nv-emblem{height:62px;width:auto;filter:drop-shadow(0 6px 16px rgba(0,0,0,.75))}
 .arena-head .nv-word{text-align:left}
 .arena-head .nv-word b{display:block;font:400 40px/.92 Bebas;letter-spacing:.06em;background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .arena-head .nv-word span{display:inline-block;margin-top:3px;font:800 11px/1 BC;letter-spacing:.26em;text-transform:uppercase;background:var(--red);color:#fff;padding:4px 9px 3px;border-radius:3px}
 
-.fan{position:absolute;left:0;right:0;bottom:14px;height:290px;z-index:4}
-.fan .c{position:absolute;left:50%;bottom:0;width:172px;transform-origin:50% 100%;cursor:pointer;opacity:0;animation:fanIn .75s cubic-bezier(.2,.85,.25,1) forwards;transition:transform .24s ease,filter .24s ease}
-.fan .c img{width:100%;aspect-ratio:590/900;object-fit:cover;border-radius:10px;border:2px solid rgba(242,190,53,.78);box-shadow:0 16px 34px rgba(0,0,0,.78),0 0 0 1px rgba(0,0,0,.85)}
-.fan .c:hover{z-index:20!important;filter:brightness(1.08);transform:var(--t) translateY(-14px) scale(1.05)!important}
+.fan{position:absolute;left:0;right:0;bottom:14px;height:294px;z-index:4}
+.fan .c{position:absolute;left:50%;bottom:0;width:192px;transform-origin:50% 100%;cursor:pointer;opacity:0;animation:fanIn .75s cubic-bezier(.2,.85,.25,1) forwards;transition:transform .24s ease,filter .24s ease}
+.fan .c img{width:100%;height:auto;border-radius:10px;box-shadow:0 18px 36px rgba(0,0,0,.84)}
+.fan .c:hover{z-index:20!important;filter:brightness(1.08);transform:var(--t) translateY(-16px) scale(1.05)!important}
 @keyframes fanIn{0%{opacity:0;transform:translate(-50%,38px) scale(.88)}100%{opacity:1;transform:var(--t)}}
 
 .chips{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 34px 18px}
@@ -155,13 +154,11 @@ p{margin:0 0 10px}
 .ip .role{font:700 11px/1.2 BC;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin-top:4px}
 .ip p{font-size:12.5px;color:#cfd3e3;margin:5px 0 0;line-height:1.45}
 
-/* Card Gallery (Real Official Comic Art in TCG Foil Frames) */
+/* Card Gallery (Playable Alpha Clash-Framed TCG Cards) */
 .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px}
 .card{margin:0;background:linear-gradient(160deg,#181c2c,#10131e);border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer;transition:transform .2s ease,border-color .2s ease}
 .card:hover{transform:translateY(-4px);border-color:var(--gold)}
-.card .frame{position:relative;border-radius:8px;overflow:hidden;border:2px solid rgba(242,190,53,.65);background:#090b12;box-shadow:0 10px 22px rgba(0,0,0,.55)}
-.card .frame img{width:100%;aspect-ratio:590/900;object-fit:cover}
-.card .badge{position:absolute;top:8px;right:8px;font:800 10px/1 BC;letter-spacing:.14em;text-transform:uppercase;padding:4px 7px 3px;border-radius:4px;background:rgba(9,11,18,.88);border:1px solid var(--gold);color:var(--gold2)}
+.card img{width:100%;height:auto;border-radius:9px;box-shadow:0 12px 24px rgba(0,0,0,.62)}
 .card figcaption{margin-top:8px;display:flex;align-items:baseline;justify-content:space-between;gap:6px;font:700 13.5px/1.2 BC;letter-spacing:.04em;color:#fff}
 .card figcaption span{font:700 10.5px/1 BC;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
 
@@ -174,29 +171,12 @@ p{margin:0 0 10px}
 .tier.chase{border-color:rgba(242,190,53,.65);background:linear-gradient(160deg,#241c09,#131624)}
 .tier.chase b,.tier.chase small{color:var(--gold2)}
 
-/* Product Architecture Grid with Real Nacelle Art Composites */
+/* Product Architecture Grid (3D Studio Packaging Renders) */
 .prod{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
 .sku{background:linear-gradient(160deg,#161a29,#10131e);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
-.sku-vis{position:relative;height:218px;background:radial-gradient(ellipse at 50% 60%,#212844 0%,#0b0d16 78%);display:flex;align-items:center;justify-content:center;padding:14px;overflow:hidden;border-bottom:1px solid var(--line)}
-.sku-vis .pill-tag{position:absolute;top:10px;left:10px;font:800 10px/1 BC;letter-spacing:.16em;text-transform:uppercase;padding:4px 8px 3px;border-radius:4px;background:rgba(9,11,18,.88);border:1px solid var(--gold);color:var(--gold2);z-index:4}
-.sku-vis img.full{height:100%;width:100%;object-fit:contain;filter:drop-shadow(0 12px 24px rgba(0,0,0,.65))}
-
-/* Real-Art 3D Booster Box Composite */
-.bbox-3d{position:relative;width:240px;height:165px;display:flex;align-items:flex-end;justify-content:center}
-.bbox-back{position:absolute;top:0;width:196px;height:112px;border-radius:8px 8px 0 0;overflow:hidden;border:2px solid var(--gold);box-shadow:0 12px 28px rgba(0,0,0,.7)}
-.bbox-back img{width:100%;height:100%;object-fit:cover;object-position:50% 24%;filter:brightness(.92)}
-.bbox-front{position:relative;z-index:2;width:228px;height:86px;border-radius:6px;background:linear-gradient(125deg,#0d1222 0%,#1a1f36 55%,#3b0d20 100%);border:2px solid var(--gold);box-shadow:0 14px 30px rgba(0,0,0,.85);display:flex;align-items:center;gap:10px;padding:0 14px}
-.bbox-front img.nv-mini{height:48px;width:auto}
-.bbox-front .txt b{display:block;font:400 24px/.95 Bebas;letter-spacing:.05em;color:#fff}
-.bbox-front .txt span{display:block;font:700 10px/1.2 BC;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin-top:2px}
-
-/* Real-Art Fanned Packs / Decks */
-.pack-trio{display:flex;align-items:center;justify-content:center;gap:10px;height:100%}
-.pack-trio img{height:178px;width:auto;border-radius:7px;border:2px solid rgba(255,255,255,.22);box-shadow:0 12px 26px rgba(0,0,0,.75)}
-.pack-trio img:nth-child(1){transform:rotate(-8deg) translateY(6px);border-color:var(--cyan)}
-.pack-trio img:nth-child(2){height:190px;z-index:2;border-color:var(--gold)}
-.pack-trio img:nth-child(3){transform:rotate(8deg) translateY(6px);border-color:var(--red)}
-
+.sku-vis{position:relative;aspect-ratio:900/680;background:#080a12;overflow:hidden;border-bottom:1px solid var(--line)}
+.sku-vis img{width:100%;height:100%;object-fit:cover;display:block}
+.sku-vis .pill-tag{position:absolute;top:10px;left:10px;font:800 10px/1 BC;letter-spacing:.16em;text-transform:uppercase;padding:5px 8px 4px;border-radius:4px;background:rgba(9,11,18,.90);border:1px solid var(--gold);color:var(--gold2);z-index:4}
 .sku-body{padding:13px 15px 15px}
 .sku-body h4{font:400 23px/1.05 Bebas;letter-spacing:.04em;color:#fff;margin-bottom:4px}
 .sku-body p{font-size:13px;color:#cfd3e3;margin:0;line-height:1.48}
@@ -292,7 +272,7 @@ p{margin:0 0 10px}
   .pb{padding:18px 16px 16px}
   .pf{margin:0 16px;font-size:10px}
   .pf span:nth-child(2){display:none}
-  .topnav .ttl,.topnav img.nv{display:none}
+  .topnav .ttl{display:none}
   .cv-top{padding:20px 16px 18px}
   .cv-row{flex-direction:column;gap:14px}
   .cv-logo{margin-left:0;align-items:flex-start;text-align:left}
@@ -300,11 +280,11 @@ p{margin:0 0 10px}
   .cv-title{font-size:42px}
   .cv-title2{font-size:23px}
   .proof{grid-template-columns:1fr;margin:14px 12px 0;gap:8px}
-  .arena{margin:14px 12px 0;height:330px}
+  .arena{margin:14px 12px 0;height:340px}
   .arena-head{padding-top:12px}
   .arena-head img.nv-emblem{height:46px}
   .arena-head .nv-word b{font-size:28px}
-  .fan{bottom:10px;transform:scale(.56);transform-origin:50% 100%;left:-35%;right:-35%}
+  .fan{bottom:10px;transform:scale(.54);transform-origin:50% 100%;left:-35%;right:-35%}
   .chips{margin:14px 12px 14px}
   .h{font-size:30px}
   .g2,.g3,.roster,.prod,.op,.team,.steps,.ladder,.hero-media{grid-template-columns:1fr}
