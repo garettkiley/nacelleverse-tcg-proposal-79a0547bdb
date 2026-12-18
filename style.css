@@ -134,7 +134,7 @@ main{max-width:1160px;margin:0 auto;padding:18px 18px 54px;display:flex;flex-dir
   -webkit-mask-image:linear-gradient(270deg, rgba(0,0,0,.95) 0%, rgba(0,0,0,.45) 50%, transparent 100%);
   mask-image:linear-gradient(270deg, rgba(0,0,0,.95) 0%, rgba(0,0,0,.45) 50%, transparent 100%);
 }
-.cv-row{
+.cv-row{position:relative;z-index:3;
   position:relative;z-index:2;
   display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;
 }
@@ -162,7 +162,7 @@ main{max-width:1160px;margin:0 auto;padding:18px 18px 54px;display:flex;flex-dir
   font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;
   color:#fff;margin-top:8px;letter-spacing:.01em;text-shadow:0 2px 14px rgba(0,0,0,.95);
 }
-.cv-meta{font-size:13.5px;color:#d6dbea;margin-top:4px;text-shadow:0 2px 10px rgba(0,0,0,.95)}
+.cv-meta{color:#e6ecf7;font-size:13.5px;color:#d6dbea;margin-top:4px;text-shadow:0 2px 10px rgba(0,0,0,.95)}
 
 .cv-logo{
   background:rgba(7,7,11,.9);
@@ -736,7 +736,7 @@ main{max-width:1160px;margin:0 auto;padding:18px 18px 54px;display:flex;flex-dir
   position:fixed;inset:0;z-index:100;background:rgba(4,4,8,.94);backdrop-filter:blur(10px);
   display:none;align-items:center;justify-content:center;padding:24px;
 }
-.lb.on{display:flex}
+.lb.on,.lb.open{display:flex}
 .lb .stage{text-align:center;max-width:440px}
 .lb img{max-height:78vh;max-width:90vw;border-radius:14px;box-shadow:0 28px 70px rgba(0,0,0,.9)}
 .lb .cap{margin-top:12px;font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700;color:#fff}
@@ -749,230 +749,325 @@ main{max-width:1160px;margin:0 auto;padding:18px 18px 54px;display:flex;flex-dir
 .lb .pv{left:24px;top:50%;transform:translateY(-50%)}
 .lb .nx{right:24px;top:50%;transform:translateY(-50%)}
 
+/* Desktop helpers for new A+ elements */
+.fan-ui{display:none}
+.band-cta{
+  display:inline-flex;align-items:center;gap:8px;margin-top:12px;
+  padding:9px 16px;border-radius:6px;text-decoration:none;
+  background:var(--gold);color:#050507;
+  font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:14.5px;
+  letter-spacing:.08em;text-transform:uppercase;
+  box-shadow:0 8px 22px rgba(255,184,0,.32);
+  transition:transform .18s ease,filter .18s ease;
+}
+.band-cta:hover{transform:translateY(-1px);filter:brightness(1.06)}
+
 /* RESPONSIVE */
 @media (max-width:960px){
-  .cv-proof,.opp-split,.comic-wall-top,.comic-wall-bot,.anatomy,.hero-sku,.sub-skus,.tiein-grid,.op-dist-row,.op,.team-row,.adv-row,.deal-split{grid-template-columns:1fr}
+  .opp-split,.anatomy,.hero-sku,.tiein-grid,.op-dist-row,.op,.team-row,.adv-row,.deal-split{grid-template-columns:1fr}
+  .sub-skus{grid-template-columns:1fr}
   .roadmap{grid-template-columns:repeat(2,1fr)}
   .gal{grid-template-columns:repeat(2,1fr)}
   .rarity-bar{grid-template-columns:repeat(2,1fr)}
   .rarity-bar .rb:last-child{grid-column:1/-1}
-  .econ-strip{flex-direction:column;gap:6px}
-  .ec-arr{justify-content:center;transform:rotate(90deg);font-size:15px;line-height:1;padding:0}
   .band-in{max-width:100%}
   .anat-card{max-width:290px;margin:0 auto}
 }
 
 @media (max-width:768px){
-  /* Sleek single-row scrollable topnav */
-  .topnav{padding:0 10px;height:48px;gap:10px;flex-wrap:nowrap}
+  /* 1. Apple/Stripe-grade single-row mobile topnav with fade mask & live progress bar */
+  .topnav{padding:0 10px;height:50px;gap:8px;flex-wrap:nowrap;position:sticky;top:0}
   .topnav .brand{gap:6px;flex-shrink:0}
   .topnav .brand img{height:24px}
   .topnav .ttl{display:none}
   .topnav nav{
     display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;
-    scrollbar-width:none;gap:4px;padding:4px 0;justify-content:flex-start;flex:1;
+    scrollbar-width:none;gap:5px;padding:4px 18px 4px 2px;justify-content:flex-start;flex:1;
+    -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 88%,transparent 100%);
+    mask-image:linear-gradient(90deg,#000 0%,#000 88%,transparent 100%);
   }
   .topnav nav::-webkit-scrollbar{display:none}
   .topnav nav a{
-    flex-shrink:0;white-space:nowrap;font-size:11.5px;padding:5px 9px;
-    border-radius:4px;background:rgba(255,255,255,.05);
+    flex-shrink:0;white-space:nowrap;font-size:12px;padding:6px 10px;
+    border-radius:5px;background:rgba(255,255,255,.06);color:#e4e9f5;
   }
-  .topnav nav a.on{background:var(--gold);color:#050507}
+  .topnav nav a.on{background:var(--gold);color:#050507;font-weight:800}
+  .prog{height:2.5px;background:linear-gradient(90deg,var(--cyan),var(--gold),var(--red))}
 
-  main{padding:10px 8px 36px;gap:16px}
-  .pg{border-radius:10px}
-  .pb{padding:16px 14px 18px}
-  .sub{font-size:28px;line-height:1.02}
-  .lead{font-size:13.5px;margin-top:6px}
+  /* Base mobile typography & spacing */
+  main{padding:8px 8px 36px;gap:14px}
+  .pg{border-radius:12px}
+  .pb{padding:18px 14px 20px}
+  .h{font-size:29px;line-height:1.02}
+  .lead{font-size:14px;line-height:1.5;color:#dfe5f2;margin-top:8px}
 
-  /* Page 1 Cover mobile overhaul */
-  .cv-top{padding:18px 14px 16px;min-height:auto;gap:14px}
+  /* 2. Page 1 Cover: 100% BRIGHT intro wording (scrim strictly BEHIND via z-index) */
+  .cv-top{padding:20px 15px 18px;min-height:auto;gap:14px}
+  .cv-bg-hero{width:58%;opacity:.72;z-index:0}
   .cv-top::after{
     content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-    background:linear-gradient(180deg, rgba(6,6,10,.70) 0%, rgba(6,6,10,.86) 52%, rgba(6,6,10,.95) 100%);
+    background:linear-gradient(180deg, rgba(6,6,11,.42) 0%, rgba(6,6,11,.74) 46%, rgba(6,6,11,.90) 100%);
   }
-  .cv-bg-hero{width:54%;opacity:.62}
+  .cv-row{position:relative;z-index:3;gap:14px}
   .cv-copy{padding:0;background:none;width:100%}
-  .kick{font-size:11px;letter-spacing:.12em;padding:4px 10px;line-height:1.3}
-  .cv-title{font-size:50px;margin-top:8px;line-height:.88}
-  .cv-title2{font-size:20px;line-height:1.12;margin-top:10px}
-  .cv-meta{font-size:13px;line-height:1.4;margin-top:6px}
+  .kick{
+    font-size:11.5px;letter-spacing:.11em;padding:5px 11px;line-height:1.28;
+    box-shadow:0 4px 16px rgba(255,184,0,.28);
+  }
+  .cv-title{
+    font-size:52px;margin-top:10px;line-height:.88;color:#ffffff;
+    text-shadow:0 4px 22px rgba(0,0,0,.95);
+  }
+  .cv-title2{
+    font-size:20px;line-height:1.18;margin-top:10px;color:#ffffff;font-weight:700;
+    text-shadow:0 2px 14px rgba(0,0,0,.95);
+  }
+  .cv-meta{
+    font-size:13.5px;line-height:1.45;margin-top:7px;color:#eef3ff;font-weight:500;
+    text-shadow:0 2px 12px rgba(0,0,0,.95);
+  }
   .cv-logo{
     width:100%;display:flex;flex-direction:row;align-items:center;
     justify-content:space-between;gap:12px;padding:11px 14px;text-align:right;
+    background:rgba(10,11,18,.88);backdrop-filter:blur(8px);
   }
-  .cv-logo .marks{margin-bottom:0;gap:10px}
-  .cv-logo img{height:28px}
-  .cv-logo .pf4{border-top:none;border-left:1px solid rgba(255,255,255,.16);padding-top:0;padding-left:12px;font-size:10px}
-  .cv-logo .pf4 b{font-size:14px}
+  .cv-logos{margin-bottom:0;gap:10px}
+  .cv-logo img.gp,.cv-logo img.nv{height:26px}
+  .cv-logo .pf4{border-top:none;border-left:1px solid rgba(255,255,255,.18);padding-top:0;padding-left:12px;font-size:11px;color:#cbd3e6}
+  .cv-logo .pf4 b{font-size:14.5px;color:#fff}
 
-  .cv-proof{padding:12px 14px;gap:9px}
-  .pstat{padding:10px 12px;gap:11px}
-  .pstat b{font-size:32px}
-  .pstat span{font-size:12px}
-  .pquote{padding:11px 13px;gap:10px}
+  /* Compact 2-up Stat Bar + Full-Width Brian Volk-Weiss Thesis */
+  .cv-proof{grid-template-columns:1fr 1fr;padding:12px 14px;gap:9px}
+  .pstat{flex-direction:column;align-items:flex-start;gap:4px;padding:11px 12px}
+  .pstat b{font-size:32px;line-height:.92}
+  .pstat span{font-size:12px;line-height:1.32;color:#dfe5f2}
+  .pquote{grid-column:1/-1;padding:12px 14px;gap:10px}
   .pquote .qm{font-size:34px}
-  .pquote strong{font-size:14.5px;line-height:1.2}
-  .pquote span{font-size:10.5px;letter-spacing:.09em}
+  .pquote strong{font-size:15px;line-height:1.22}
+  .pquote span{font-size:11.5px;letter-spacing:.08em}
 
-  /* Swipeable horizontal scroll-snap card showcase on phone */
-  .arena{padding:14px 0 18px}
-  .arena-head{padding:0 14px;margin-bottom:10px;gap:8px;flex-wrap:wrap}
+  /* Flagship Native Swipeable 5-Card Carousel (Maxx 89 Centered + Live Dots & Counter) */
+  .arena{padding:16px 0 18px}
+  .arena-head{padding:0 14px;margin-bottom:8px;gap:8px;flex-wrap:wrap}
   .nv-emblem{height:20px}
   .nv-word{flex-wrap:wrap;justify-content:center;gap:4px 8px}
   .nv-word b{font-size:22px}
-  .nv-word span{font-size:11px}
+  .nv-word span{font-size:11.5px}
   .fan{
     display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;
-    scroll-snap-type:x mandatory;gap:12px;height:auto;max-width:100%;
-    padding:6px 16px 12px;scrollbar-width:none;
+    scroll-snap-type:x mandatory;gap:14px;height:auto;max-width:100%;
+    padding:12px calc(50% - 118px) 16px;scrollbar-width:none;
   }
   .fan::-webkit-scrollbar{display:none}
   .fan .c{
     position:static!important;left:auto!important;top:auto!important;
-    transform:none!important;flex:0 0 212px;width:212px;
-    scroll-snap-align:center;filter:drop-shadow(0 12px 22px rgba(0,0,0,.8));
+    flex:0 0 236px;width:236px;scroll-snap-align:center;
+    transform:scale(.92)!important;opacity:.76;
+    transition:transform .24s ease,opacity .24s ease,filter .24s ease;
+    filter:drop-shadow(0 12px 20px rgba(0,0,0,.78));
   }
-  .fan .c:hover{transform:none!important}
-  .arena::after{
-    content:"SWIPE LEFT / RIGHT TO INSPECT ALL 5 CONCEPT CARDS  ·  TAP ANY CARD TO ZOOM";
-    display:block;text-align:center;margin-top:4px;padding:0 14px;
-    font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:11px;
-    letter-spacing:.12em;color:rgba(255,184,0,.85);
+  .fan .c.active{
+    transform:scale(1)!important;opacity:1;
+    filter:drop-shadow(0 18px 34px rgba(255,184,0,.30));
+  }
+  .fan-ui{
+    display:flex;flex-direction:column;align-items:center;gap:7px;
+    padding:2px 16px 0;position:relative;z-index:3;
+  }
+  .fan-dots{display:flex;align-items:center;gap:7px}
+  .fdot{
+    width:8px;height:8px;border-radius:999px;border:none;padding:0;cursor:pointer;
+    background:rgba(255,255,255,.26);transition:all .2s ease;
+  }
+  .fdot.on{width:24px;background:var(--gold);box-shadow:0 0 12px rgba(255,184,0,.6)}
+  .fan-meta{text-align:center;line-height:1.25}
+  .fan-meta b{
+    display:block;font-family:"Barlow Condensed",sans-serif;font-weight:800;
+    font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:#fff;
+  }
+  .fan-meta span{
+    display:block;font-family:"Barlow Condensed",sans-serif;font-weight:700;
+    font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--gold);margin-top:1px;
   }
 
-  .solid-chips{padding:12px 14px;gap:7px;flex-direction:column;align-items:stretch}
-  .schip{text-align:center;font-size:12px;padding:7px 12px;letter-spacing:.1em}
+  .solid-chips{padding:11px 14px;gap:6px;flex-direction:row;flex-wrap:wrap;justify-content:center}
+  .schip{text-align:center;font-size:11.5px;padding:6px 11px;letter-spacing:.08em}
 
-  /* Page headers (.ph) with razor-sharp contrast scrim on mobile */
-  .ph{min-height:84px;padding:12px 14px 12px 16px;gap:10px}
+  /* 3. Cinematic 112px Mobile Page Headers (Pages 2-8) */
+  .ph{min-height:112px;padding:16px 14px 16px 18px;gap:10px}
   .ph::after{
     content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
-    background:linear-gradient(90deg, #07070b 0%, rgba(7,7,11,.94) 52%, rgba(7,7,11,.42) 78%, rgba(7,7,11,.10) 100%);
+    background:linear-gradient(90deg, #07070b 0%, rgba(7,7,11,.92) 45%, rgba(7,7,11,.28) 76%, rgba(7,7,11,.04) 100%);
   }
-  .ph-hero{width:56%;opacity:.88}
-  .ph-left{gap:10px;max-width:76%}
-  .ph-logo{height:22px;flex-shrink:0}
-  .ph-kicker{font-size:10.5px;letter-spacing:.14em}
-  .ph h2{font-size:25px;line-height:.98}
+  .ph-hero{width:64%;opacity:.92;z-index:1}
+  .ph-left{position:relative;z-index:3;gap:11px;max-width:74%}
+  .ph-logo{height:24px;flex-shrink:0}
+  .ph-kicker{font-size:11.5px;letter-spacing:.14em}
+  .ph h2{font-size:28px;line-height:.96;color:#ffffff}
   .ph .tag{display:none}
 
-  /* Page 2 Opportunity */
-  .opp-copy p{font-size:13.5px}
-  .ec{padding:10px 12px}
-  .ec b{font-size:25px}
-  .wp{padding:10px 12px}
-  .ov-card img{height:165px}
+  /* 4. Page 2: Crisp 3-Column Horizontal KPI Ribbon */
+  .econ-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:14px 0}
+  .ec-arr{display:none}
+  .ec{padding:10px 8px;text-align:center}
+  .ec b{font-size:22px;line-height:1;display:block}
+  .ec span{font-size:11.5px;line-height:1.25;margin-top:4px;display:block}
+  .wp{padding:11px 12px;font-size:13px}
+  .wp b{font-size:15px}
+  .ov-card img{height:175px}
+  .ov-cap span{font-size:11.5px}
+  .ov-cap b{font-size:15.5px}
 
-  /* Page 3 Comic Panels */
-  .comic-wall-top,.comic-wall-bot{gap:10px}
-  .cpanel{height:290px}
-  .cpanel-wide{height:205px}
-  .cp-body{padding:12px}
-  .cp-body h3{font-size:23px}
-  .cp-body p{font-size:12px}
+  /* 5. Page 3: 1 Full-Width Hero (RoboForce) + Balanced 2x3 Comic Panel Grid (ZERO orphan!) */
+  .roster-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+  .comic-wall-top,.comic-wall-bot{display:contents}
+  .cpanel,.cpanel-wide{height:235px;border-radius:10px}
+  .comic-wall-top .cpanel:first-child{grid-column:1/-1;height:245px}
+  .cp-badge{font-size:11px;padding:3px 7px;top:8px;right:8px}
+  .cp-body{padding:10px 10px 11px}
+  .cp-role{font-size:10.5px;letter-spacing:.1em}
+  .cp-meta{gap:5px;flex-wrap:wrap;margin-bottom:3px}
+  .cp-meta span{font-size:10px;padding:2px 5px}
+  .cp-meta b{font-size:10.5px}
+  .cp-body h4{font-size:19px;line-height:1.02}
+  .comic-wall-top .cpanel:first-child .cp-body h4{font-size:25px}
+  .cp-body p{font-size:11.5px;line-height:1.32;color:#dfe5f2}
+  .comic-wall-top .cpanel:first-child .cp-body p{font-size:13px}
 
-  /* Page 4 Contender Anatomy & 2-Up Card Gallery */
-  .anatomy{gap:14px;padding:14px}
-  .anat-card{max-width:255px}
-  .anat-notes h3{font-size:23px}
-  .an-item{padding:9px 11px;gap:10px}
-  .an-item b{font-size:14.5px}
-  .an-item p{font-size:12px}
-  .gal{grid-template-columns:repeat(2,1fr);gap:10px;padding:10px}
+  /* 6. Page 4: Clean Collector Showcase (ZERO box-in-box clutter) */
+  .anatomy{
+    gap:16px;padding:8px 0 4px;background:none;border:none;
+  }
+  .anat-card{
+    max-width:265px;margin:0 auto;position:relative;
+    filter:drop-shadow(0 18px 34px rgba(0,216,255,.26));
+  }
+  .anat-notes h3{font-size:23px;line-height:1.06;margin-bottom:10px}
+  .an-item{
+    padding:10px 12px;gap:11px;border-left:3px solid rgba(255,255,255,.16);
+    background:rgba(18,19,27,.72);border-top:none;border-right:none;border-bottom:none;
+    border-radius:0 8px 8px 0;
+  }
+  .an-item b{font-size:15px}
+  .an-item p{font-size:12.5px;line-height:1.4;color:#d6dced}
+  .gal{grid-template-columns:repeat(2,1fr);gap:10px;padding:10px 0 4px;background:none;border:none}
   .gal .card figcaption{
     flex-direction:column;align-items:flex-start;gap:4px;
-    padding:7px 8px 8px;font-size:12.5px;line-height:1.15;
+    padding:8px 8px 9px;font-size:13px;line-height:1.15;
   }
-  .gal .card figcaption span{font-size:9.5px;padding:2px 6px;white-space:nowrap}
-  .rarity-bar{gap:7px}
-  .rb{padding:8px 9px}
-  .rb b{font-size:13px}
-  .rb span{font-size:11px}
+  .gal .card figcaption span{font-size:10.5px;padding:2px 7px;white-space:nowrap}
+  .rarity-bar{gap:7px;margin-top:12px}
+  .rb{padding:9px 10px}
+  .rb b{font-size:13.5px}
+  .rb span{font-size:11.5px}
 
-  /* Page 5 Products */
+  /* 7. Page 5: Studio Booster Box Hero + Horizontal-Split Companion SKUs */
   .hero-sku{border-width:1.5px}
-  .hsku-vis{min-height:205px;padding:44px 12px 10px}
-  .hsku-vis img{max-height:205px}
+  .hsku-vis{min-height:220px;padding:44px 12px 12px}
+  .hsku-vis img{max-height:215px}
   .hsku-badge{
     top:10px;left:10px;right:auto;max-width:calc(100% - 20px);
-    font-size:10px;letter-spacing:.08em;padding:4px 9px;
+    font-size:11px;letter-spacing:.07em;padding:4px 10px;
   }
-  .hsku-info{padding:14px}
-  .hsku-info h3{font-size:30px}
-  .hsku-info p{font-size:13px}
-  .hsku-specs{gap:7px;margin-top:12px}
-  .hsku-specs div{padding:8px 6px}
-  .hsku-specs b{font-size:26px}
-  .hsku-specs span{font-size:9.5px}
-  .ssku .shot{height:175px;padding:8px}
+  .hsku-info{padding:15px 14px}
+  .hsku-info h3{font-size:31px}
+  .hsku-info p{font-size:13.5px;line-height:1.45}
+  .hsku-specs{gap:7px;margin-top:13px}
+  .hsku-specs div{padding:9px 6px}
+  .hsku-specs b{font-size:27px}
+  .hsku-specs span{font-size:11px}
+  .sub-skus{gap:10px}
+  .ssku{display:grid;grid-template-columns:126px 1fr;align-items:center}
+  .ssku .shot{height:100%;min-height:126px;padding:8px;border-bottom:none;border-right:1px solid rgba(255,255,255,.08)}
   .ssku .b{padding:12px}
-  .ssku h4{font-size:22px}
+  .ssku .sk-k{font-size:11px}
+  .ssku h4{font-size:20px;line-height:1.05}
+  .ssku p{font-size:12.5px;line-height:1.38}
 
-  /* Page 6 Tie-Ins & Clean Stacked OP Steps (NO empty vertical voids!) */
+  /* 8. Page 6: Sleek Tie-Ins + True Ascending 4-Tier OP Progression Bars */
   .tiein-grid{gap:10px}
-  .ti{padding:13px}
-  .ti h3{font-size:20px}
-  .ti p{font-size:12.5px}
+  .ti{padding:13px 14px;border-radius:8px}
+  .ti-tag{font-size:11px}
+  .ti h4{font-size:20px}
+  .ti p{font-size:13px;line-height:1.42}
   .stairs-wrap,.dist-box{padding:14px}
+  .sw-k{font-size:12px}
   .stairs{grid-template-columns:1fr;gap:8px;align-items:stretch}
   .st,.st.s1,.st.s2,.st.s3,.st.s4{
     min-height:auto!important;justify-content:flex-start!important;
-    padding:12px 14px!important;
+    padding:12px 14px 14px!important;position:relative;overflow:hidden;
     border-top:1px solid rgba(255,255,255,.10);
     border-left:4px solid var(--cyan);
   }
+  .st::after{content:"";position:absolute;left:0;bottom:0;height:3px;background:var(--cyan)}
+  .st.s1::after{width:46%}
+  .st.s2::after{width:64%}
   .st.s3{border-left-color:var(--red)}
+  .st.s3::after{width:82%;background:var(--red)}
   .st.s4{border-left-color:var(--gold);border-color:rgba(255,184,0,.45);border-left-width:4px}
-  .st h4{font-size:17px}
-  .st p{font-size:12px}
+  .st.s4::after{width:100%;background:var(--gold)}
+  .st-n{font-size:11.5px}
+  .st b{font-size:17px}
+  .st span:last-child{font-size:12.5px}
+  .dist-box li{font-size:13px;line-height:1.45}
 
-  /* Page 7 Team & Logos */
+  /* 9. Page 7: Leadership & PERFECT 3x5 Swiss-Grid 15-Brand Logo Wall */
   .op{gap:12px}
   .op .hero{padding:16px 14px;position:relative;overflow:hidden}
   .op .hero::after{
     content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-    background:linear-gradient(180deg, rgba(16,10,16,.80) 0%, rgba(12,12,18,.90) 100%);
+    background:linear-gradient(180deg, rgba(16,10,16,.78) 0%, rgba(12,12,18,.90) 100%);
   }
-  .op .hero-in{position:relative;z-index:2}
-  .op .big{font-size:46px}
-  .op h4{font-size:19px}
-  .op p{font-size:12.5px}
+  .op .hero-in{position:relative;z-index:3}
+  .op .big{font-size:48px}
+  .op h4{font-size:20px;line-height:1.12}
+  .op p{font-size:13px;line-height:1.45}
   .ledger{padding:14px}
-  .mem{padding:13px}
-  .mem h4{font-size:21px}
-  .mem p{font-size:12.5px}
-  .adv{padding:11px 13px;font-size:12.5px}
-  .prail-wrap{padding:13px 12px}
-  .prail{gap:12px 16px}
-  .prail img{height:21px}
+  .ledger li{font-size:13px;line-height:1.42}
+  .mem{padding:14px}
+  .mem h4{font-size:22px}
+  .mem .role{font-size:12px}
+  .mem p{font-size:13px;line-height:1.44}
+  .adv{padding:12px 13px;font-size:13px;line-height:1.4}
+  .prail-wrap{padding:14px 12px}
+  .prail-k{font-size:12px;margin-bottom:12px}
+  .prail{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    place-items:center;gap:14px 10px;
+  }
+  .prail img{height:auto;max-height:24px;max-width:94px;width:auto;object-fit:contain}
 
-  /* Page 8 Pure Licensing, 2x2 Roadmap & Scrimmed CTA Band */
-  .deal-split{gap:11px}
-  .dcol{padding:15px 14px}
-  .dcol h3{font-size:23px}
-  .dcol li{font-size:12.5px}
+  /* 10. Page 8: Pure Turnkey Licensing, 2x2 Roadmap & Executive Tap-to-Email CTA */
+  .deal-split{gap:12px}
+  .dcol{padding:16px 14px}
+  .dc-k{font-size:11.5px}
+  .dcol h3{font-size:24px}
+  .dcol li{font-size:13px;line-height:1.46}
   .roadmap{grid-template-columns:repeat(2,1fr);gap:8px}
-  .rm{padding:11px 10px}
-  .rm b{font-size:14.5px;line-height:1.15}
-  .rm p{font-size:11.5px;line-height:1.34}
-  .band{padding:16px 14px}
+  .rm{padding:12px 11px}
+  .rm-n{font-size:11px}
+  .rm b{font-size:15px;line-height:1.15}
+  .rm p{font-size:12px;line-height:1.36}
+  .band{padding:18px 15px}
   .band::after{
     content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-    background:linear-gradient(90deg, rgba(16,8,14,.94) 0%, rgba(14,10,18,.86) 64%, rgba(14,12,20,.55) 100%);
+    background:linear-gradient(90deg, rgba(16,8,14,.92) 0%, rgba(14,10,18,.84) 64%, rgba(14,12,20,.52) 100%);
   }
-  .band-hero{width:62%;opacity:.55}
-  .band-in{position:relative;z-index:2;max-width:100%}
-  .band .big{font-size:28px}
-  .band p{font-size:13.5px;line-height:1.38}
+  .band-hero{width:62%;opacity:.55;z-index:0}
+  .band-in{position:relative;z-index:3;max-width:100%}
+  .band .big{font-size:29px}
+  .band p{font-size:13.5px;line-height:1.42;color:#ffffff}
+  .band-cta{width:100%;justify-content:center;padding:11px 14px;font-size:14px}
 
   .contact{padding:14px;gap:12px}
   .contact img{height:30px}
-  .contact .who{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 12px;width:100%}
+  .contact .who{display:grid;grid-template-columns:repeat(2,1fr);gap:9px 12px;width:100%}
+  .contact .who b{font-size:13.5px}
+  .contact .who span{font-size:12px}
   .contact .mail{font-size:15.5px}
-  .pf{flex-direction:column;text-align:center;gap:3px;padding:10px 14px;font-size:10px}
+  .legal{font-size:11.5px}
+  .pf{flex-direction:column;text-align:center;gap:3px;padding:11px 14px;font-size:11px}
 
-  /* Mobile Lightbox touch buttons */
   .lb{padding:14px}
   .lb .pv{left:10px;width:38px;height:38px;font-size:20px}
   .lb .nx{right:10px;width:38px;height:38px;font-size:20px}
@@ -980,8 +1075,46 @@ main{max-width:1160px;margin:0 auto;padding:18px 18px 54px;display:flex;flex-dir
 }
 
 @media (max-width:385px){
-  .cv-title{font-size:44px}
-  .ph h2{font-size:22px}
-  .sub{font-size:25px}
-  .fan .c{flex:0 0 198px;width:198px}
+  .cv-title{font-size:46px}
+  .ph h2{font-size:24px}
+  .h{font-size:26px}
+  .fan{padding:12px calc(50% - 108px) 16px}
+  .fan .c{flex:0 0 216px;width:216px}
+  .ssku{grid-template-columns:108px 1fr}
+}
+
+/* Surgical desktop + mobile fixes for Page 5 .ssku, Page 8 .dcol, and mobile .topnav */
+.ssku{overflow:hidden;display:flex;flex-direction:column}
+.ssku .shot{
+  height:210px;padding:12px 14px;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;background:radial-gradient(ellipse 70% 65% at 50% 55%,rgba(0,216,255,.14),#07080d 72%);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.ssku .shot img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 14px 24px rgba(0,0,0,.85))}
+.ssku .b{padding:15px 16px}
+.sk-k{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);margin-bottom:3px}
+.ssku h4{font-family:"Bebas Neue",sans-serif;font-size:25px;letter-spacing:.03em;color:#fff;line-height:1;margin-bottom:6px}
+.ssku p{font-size:13px;color:#cfd5e6;line-height:1.45}
+
+.dcol{background:#12131b;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:18px 20px}
+.dc-cyan{border-top:3px solid var(--cyan);background:linear-gradient(170deg,rgba(0,216,255,.08),#11121a 38%)}
+.dc-gold{border-top:3px solid var(--gold);background:linear-gradient(170deg,rgba(255,184,0,.10),#14110c 38%);border-color:rgba(255,184,0,.35)}
+.dcol .dc-k{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);margin-bottom:3px}
+.dc-gold .dc-k{color:var(--gold)}
+.dcol h3{font-family:"Bebas Neue",sans-serif;font-size:28px;letter-spacing:.03em;color:#fff;line-height:1;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,.10)}
+
+@media (max-width:768px){
+  .topnav{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;height:50px!important;padding:0 10px!important}
+  .topnav .brand{flex:0 0 auto!important;width:auto!important}
+  .topnav nav{min-width:0!important;flex:1 1 auto!important;width:auto!important}
+  .ssku{display:grid!important;grid-template-columns:126px 1fr!important;align-items:stretch!important}
+  .ssku .shot{height:auto!important;min-height:126px!important;padding:10px!important;border-bottom:none!important;border-right:1px solid rgba(255,255,255,.08)!important}
+  .ssku .shot img{max-width:106px!important;max-height:112px!important;width:auto!important;height:auto!important;object-fit:contain!important}
+  .ssku .b{padding:12px!important}
+  .ssku h4{font-size:21px!important}
+  .dcol h3{font-size:25px!important}
+}
+@media (max-width:385px){
+  .ssku{grid-template-columns:110px 1fr!important}
+  .ssku .shot img{max-width:92px!important;max-height:100px!important}
 }
