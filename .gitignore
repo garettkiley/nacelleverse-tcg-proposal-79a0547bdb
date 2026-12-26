@@ -1,0 +1,5 @@
+_src/qa/
+_src/pkg_faces/
+_src/cardhtml/
+scripts/__pycache__/
+qa_renders/*.png
