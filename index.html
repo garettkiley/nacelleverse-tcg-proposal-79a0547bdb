@@ -25,6 +25,7 @@
 </head>
 <body>
 <div id="progress"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
 <header class="nav">
   <a class="brand" href="#top"><img src="assets/official/nacelleverse-wordmark-web.png" alt="NacelleVerse"></a>
   <nav class="links">
@@ -43,7 +44,7 @@
     <p class="lead rv" style="--d:3">RoboForce, Biker Mice from Mars, Sectaurs, Power Lords, the C.O.W.-Boys of Moo Mesa, The Great Garloo, and Barnyard Commandos collide at the tabletop in a collector-grade trading card game built on the tournament-proven Clash System.</p>
     <div class="cta-row rv" style="--d:4"><a class="btn hot" href="#cards">See the cards</a><a class="btn ghost" href="#worlds">Explore the worlds</a></div>
     <div class="fan" aria-hidden="true">
-      <img src="assets/cards/web/maxx-89.webp" alt="" class="f1"><img src="assets/cards/web/throttle-gold.webp" alt="" class="f2"><img src="assets/cards/web/prince-dargon.webp" alt="" class="f3">
+      <img src="assets/cards/web/maxx-89.webp?v=3" alt="" class="f1"><img src="assets/cards/web/throttle-gold.webp?v=3" alt="" class="f2"><img src="assets/cards/web/prince-dargon.webp?v=3" alt="" class="f3">
     </div>
   </div>
 </section>
@@ -54,10 +55,10 @@
     <h2 class="rv center" style="--d:1">A shared universe <span class="hl">built for the table.</span></h2>
     <p class="lead rv center" style="--d:2">The NacelleVerse already unites classic animation, action figures, and Oni Press comics into one connected universe. A trading card game is the one format where every world can meet, clash, and be collected side by side.</p>
     <div class="stats">
-      <div class="stat rv"><b>7</b><span>Phase 1 worlds spanning four decades of classic toy and cartoon history</span></div>
-      <div class="stat rv" style="--d:1"><b>0</b><span>Active NacelleVerse trading card games today: an open lane</span></div>
-      <div class="stat rv" style="--d:2"><b>2</b><span>Major animated series in motion: RoboForce on Tubi and a new Biker Mice from Mars series with Maximum Effort</span></div>
-      <div class="stat rv" style="--d:3"><b>1</b><span>Connected comic canon from Oni Press, from NacelleVerse #0 onward</span></div>
+      <div class="stat rv"><b data-n="7">7</b><span>Phase 1 worlds spanning four decades of classic toy and cartoon history</span></div>
+      <div class="stat rv" style="--d:1"><b data-n="0">0</b><span>Active NacelleVerse trading card games today: an open lane</span></div>
+      <div class="stat rv" style="--d:2"><b data-n="2">2</b><span>Major animated series in motion: RoboForce on Tubi and a new Biker Mice from Mars series with Maximum Effort</span></div>
+      <div class="stat rv" style="--d:3"><b data-n="1">1</b><span>Connected comic canon from Oni Press, from NacelleVerse #0 onward</span></div>
     </div>
   </div>
 </section>
@@ -84,17 +85,33 @@
     <h2 class="rv center" style="--d:1">Powered by the <span class="hl">Clash System.</span></h2>
     <p class="lead rv center" style="--d:2">Rising Empire Studios' tournament-proven engine, adapted for NacelleVerse crossover duels: easy to learn at a convention table, deep enough for competitive play.</p>
     <div class="pillars">
-      <div class="pillar rv"><i>01</i><h3>Contenders</h3><p>Every player starts with an iconic leader like Maxx 89, Throttle, or Prince Dargon always in play at 20 Health.</p></div>
-      <div class="pillar rv" style="--d:1"><i>02</i><h3>Clashgrounds</h3><p>One shared arena at a time. Dropping Volcan Rock over Chicago Highway shifts the whole battlefield to another world.</p></div>
+      <div class="pillar rv"><i>01</i><h3>Contenders</h3><p>Every player starts with an iconic Contender like Maxx 89, Throttle, or Prince Dargon, always in play at 25 to 30 Health, with abilities tied to Health thresholds.</p></div>
+      <div class="pillar rv" style="--d:1"><i>02</i><h3>Clashgrounds</h3><p>One shared Clashground in play at a time. Dropping Volcan Rock over Chicago Highway shifts the whole battlefield to another world.</p></div>
       <div class="pillar rv" style="--d:2"><i>03</i><h3>Any Card Is Fuel</h3><p>Place any card into your Resource Zone for its color, so mixed-world decks never stall.</p></div>
-      <div class="pillar rv" style="--d:3"><i>04</i><h3>6-Step Clash</h3><p>Attack, Counter, Obstruct, two Clash Buff windows, then Damage: a Saturday-morning showdown every combat.</p></div>
+      <div class="pillar rv" style="--d:3"><i>04</i><h3>The Clash Phase</h3><p>Attack, Counter, Obstruct, Clash Buff, then Damage: a Saturday-morning showdown every combat.</p></div>
     </div>
     <div class="mech-head rv center">Signature NacelleVerse mechanics</div>
     <div class="mechs">
-      <div class="mech rv"><b>Crossover</b><p>Bonus effects when you control cards from another NacelleVerse world, rewarding the shared universe.</p></div>
-      <div class="mech rv" style="--d:1"><b>Power Shift</b><p>Double-Sided Contenders flip mid-game, like Adam Power becoming Lord Power, honoring the two-sided toy.</p></div>
-      <div class="mech rv" style="--d:2"><b>Mount / Tele-Bond</b><p>Signature rides and insectoid steeds attach to heroes, from Throttle's bike to Dargon's Dragonflyer.</p></div>
-      <div class="mech rv" style="--d:3"><b>Obstruct &amp; Ambush</b><p>Sentinel's laser defense, quick-draw frontier justice, and Dark Domain traps, all native to the engine.</p></div>
+      <div class="mech rv"><b>Affiliation Synergy</b><p>Bonus effects when you have Clash cards from more than one NacelleVerse affiliation in play, rewarding the shared universe.</p></div>
+      <div class="mech rv" style="--d:1"><b>Double-Sided Contenders</b><p>Contenders flip mid-game, like Adam Power becoming Lord Power, honoring the two-sided toy.</p></div>
+      <div class="mech rv" style="--d:2"><b>Attach Accessories</b><p>Weapons, Relics, and signature rides Attach to heroes, from Throttle's bike to Dargon's Dragonflyer.</p></div>
+      <div class="mech rv" style="--d:3"><b>Interception &amp; Ambush</b><p>Sentinel's Interception defense, quick-draw Ambush frontier justice, and Counter - Trap Accessories, all native to the engine.</p></div>
+    </div>
+    <div class="hud rv" id="hud">
+      <div class="hud-top"><span class="hud-live"><i></i>Live Clash System HUD</span><span class="hud-hint" id="hud-hint">Auto demo running · tap any world, phase, or Health</span></div>
+      <div class="hud-worlds" id="hud-worlds" role="tablist" aria-label="NacelleVerse worlds"></div>
+      <div class="hud-main">
+        <div class="hud-cont"><img id="hud-img" src="assets/worlds/roboforce.webp" alt=""><div><small id="hud-aff"></small><b id="hud-name"></b><span id="hud-colors"></span></div></div>
+        <div class="hud-syn"><small>Affiliation Synergy</small><p id="hud-syn"></p></div>
+      </div>
+      <div class="hud-phases" id="hud-phases"></div>
+      <p class="hud-step" id="hud-step"></p>
+      <div class="hud-health">
+        <div class="hud-hl"><small>Contender Health</small><b id="hud-hp">30</b></div>
+        <div class="hud-bar"><i id="hud-bar"></i></div>
+        <div class="hud-thr" id="hud-thr"></div>
+      </div>
+      <ul class="hud-unlocks" id="hud-unlocks"></ul>
     </div>
   </div>
 </section>
@@ -107,11 +124,11 @@
     <div class="cards-layout">
       <div id="card-grid" class="card-grid"></div>
       <aside id="card-inspector" class="inspector rv">
-        <div class="ci-img-wrap"><img id="ci-img" src="assets/cards/throttle-gold.jpg" alt="Throttle card"></div>
+        <div class="ci-img-wrap"><img id="ci-img" src="assets/cards/throttle-gold.jpg?v=3" alt="Throttle card"></div>
         <div class="ci-body">
           <div class="ci-tags"><span id="ci-tier"></span><span id="ci-rarity"></span></div>
           <h3 id="ci-name"></h3><div id="ci-role" class="ci-role"></div>
-          <div class="ci-stats"><div><small>Cost</small><b id="ci-cost"></b></div><div><small>Attack</small><b id="ci-left"></b></div><div><small>Defense / Health</small><b id="ci-right"></b></div></div>
+          <div class="ci-stats"><div><small id="ci-cost-l">Cost</small><b id="ci-cost"></b></div><div><small>Attack</small><b id="ci-left"></b></div><div><small>Defense</small><b id="ci-right"></b></div></div>
           <h4 id="ci-trig-t"></h4><p id="ci-trig-p"></p><p id="ci-lore" class="ci-lore"></p>
         </div>
       </aside>
@@ -127,10 +144,10 @@
     <div id="board" class="board rv">
       <div class="b-top"><span id="b-step"></span><span id="b-phase"></span><div id="pips" class="pips"></div></div>
       <div class="zones">
-        <div class="zone" data-z="contender"><small>Contender Zone</small><p>Maxx 89 · 20 Health</p></div>
+        <div class="zone" data-z="contender"><small>Contender Zone</small><p>Maxx 89 · 25 Health</p></div>
         <div class="zone" data-z="ground"><small>Clashground Zone</small><p>Volcan Rock</p></div>
         <div class="zone" data-z="clash"><small>Clash Zone</small><p>Wrecker · Sentinel</p></div>
-        <div class="zone" data-z="acc"><small>Accessory Zone</small><p>Dragonflyer · face-down Trap</p></div>
+        <div class="zone" data-z="acc"><small>Accessory Zone</small><p>Dragonflyer · face-down Trap Accessory</p></div>
         <div class="zone" data-z="res"><small>Resource Zone</small><p>Any card, face-up for its color</p></div>
       </div>
       <h3 id="b-title"></h3><p id="b-cap"></p>
@@ -144,17 +161,17 @@
     <div class="k rv center"><span class="marker">6</span>The Products</div>
     <h2 class="rv center" style="--d:1">Shelf-ready from <span class="hl">launch.</span></h2>
     <div class="skus">
-      <figure class="sku rv"><img src="assets/packaging/sku-booster-pack.webp" alt="NacelleVerse booster packs" loading="lazy"><figcaption><b>Booster Pack</b><span>12 cards per pack, with a guaranteed foil slot</span></figcaption></figure>
-      <figure class="sku rv" style="--d:1"><img src="assets/packaging/sku-booster-box.webp" alt="NacelleVerse 24-pack booster display" loading="lazy"><figcaption><b>Booster Display</b><span>24 booster packs in an open-tray counter display</span></figcaption></figure>
-      <figure class="sku rv" style="--d:2"><img src="assets/packaging/sku-starter-decks.webp" alt="RoboForce and Biker Mice from Mars starter decks" loading="lazy"><figcaption><b>Starter Decks</b><span>RoboForce and Biker Mice from Mars, 50-card ready-to-play decks</span></figcaption></figure>
-      <figure class="sku rv" style="--d:3"><img src="assets/packaging/sku-collector-box.webp" alt="NacelleVerse Collector Launch Box" loading="lazy"><figcaption><b>Collector Launch Box</b><span>Booster packs plus exclusive promo chase cards</span></figcaption></figure>
+      <figure class="sku rv"><div class="pk"><img src="assets/packaging/sku-booster-pack.webp?v=3" alt="NacelleVerse booster packs" loading="lazy"></div><figcaption><b>Booster Pack</b><span>12 cards per pack, with a guaranteed foil slot</span></figcaption></figure>
+      <figure class="sku rv" style="--d:1"><div class="pk"><img src="assets/packaging/sku-booster-box.webp?v=3" alt="NacelleVerse 24-pack booster display" loading="lazy"></div><figcaption><b>Booster Display</b><span>24 booster packs in an open-tray counter display</span></figcaption></figure>
+      <figure class="sku rv" style="--d:2"><div class="pk"><img src="assets/packaging/sku-starter-decks.webp?v=3" alt="RoboForce and Biker Mice from Mars starter decks" loading="lazy"></div><figcaption><b>Starter Decks</b><span>RoboForce and Biker Mice from Mars, 50-card ready-to-play decks</span></figcaption></figure>
+      <figure class="sku rv" style="--d:3"><div class="pk"><img src="assets/packaging/sku-collector-box.webp?v=3" alt="NacelleVerse Collector Launch Box" loading="lazy"></div><figcaption><b>Collector Launch Box</b><span>Booster packs plus exclusive promo chase cards</span></figcaption></figure>
     </div>
   </div>
 </section>
 
 <section class="s s-highway" id="synergy">
   <div class="wrap syn">
-    <div class="syn-card rv"><img src="assets/cards/web/code-card.webp" alt="Crossover Collector Code insert card sample" loading="lazy"></div>
+    <div class="syn-card rv"><img src="assets/cards/web/code-card.webp?v=3" alt="Crossover Collector Code insert card sample" loading="lazy"></div>
     <div class="syn-txt">
       <div class="k rv"><span class="marker">7</span>Cross-Category Synergy</div>
       <h2 class="rv" style="--d:1">Collect the toys. Read the comics. <span class="hl">Clash at the table.</span></h2>
@@ -210,19 +227,20 @@
     <h2 class="rv center" style="--d:1">Built from design <span class="hl">to shelf.</span></h2>
     <div class="track-grid">
       <div class="track rv">
-        <div class="track-head"><div class="badge">GK</div><div><h3>Garett Kiley</h3><div class="role-sub">CEO &amp; Co-Founder</div></div></div>
+        <div class="track-head"><div class="badge">RK</div><div><h3>Ridge Kiley</h3><div class="role-sub">CEO &amp; Co-Founder</div></div></div>
         <ul class="tr-list">
-          <li><b>Studio Leadership.</b> Leads Rising Empire Studios strategy, licensing partnerships, and launch execution.</li>
-          <li><b>Partnerships &amp; Growth.</b> Drives licensor relations, retail partnerships, and community growth across the studio's TCG slate.</li>
-          <li><b>Elite Program Builder.</b> A 17-year NCAA Division I coaching career helping recruit top-20 national recruiting classes and raising millions in donor and partner funding.</li>
-        </ul>
-      </div>
-      <div class="track rv" style="--d:1">
-        <div class="track-head"><div class="badge">RK</div><div><h3>Ridge Kiley</h3><div class="role-sub">CCO &amp; Co-Founder</div></div></div>
-        <ul class="tr-list">
+          <li><b>Studio Leadership.</b> Leads Rising Empire Studios strategy, creative direction, and the studio's TCG slate.</li>
           <li><b>Creator of the Clash System.</b> Designed the engine behind Alpha Clash, Rising Empire Studios' original hero-based TCG.</li>
           <li><b>Game Design &amp; Set Architecture.</b> Leads core engine design, set mechanics, rarity curves, and collector chase architecture.</li>
           <li><b>Global Retail Track Record.</b> 11 sets released since 2023 with distribution into local game stores across 5 continents.</li>
+        </ul>
+      </div>
+      <div class="track rv" style="--d:1">
+        <div class="track-head"><div class="badge">GK</div><div><h3>Garett Kiley</h3><div class="role-sub">COO &amp; Co-Founder</div></div></div>
+        <ul class="tr-list">
+          <li><b>Studio Operations.</b> Runs Rising Empire Studios operations, production, and launch execution.</li>
+          <li><b>Partnerships &amp; Growth.</b> Drives licensor relations, retail partnerships, and community growth across the studio's TCG slate.</li>
+          <li><b>Elite Program Builder.</b> A 17-year NCAA Division I coaching career helping recruit top-20 national recruiting classes and raising millions in donor and partner funding.</li>
         </ul>
       </div>
       <div class="track rv" style="--d:2">
@@ -277,7 +295,7 @@
     <p class="lead rv center" style="--d:2">We would love to schedule a meeting with The Nacelle Company to discuss a potential NacelleVerse TCG partnership.</p>
     <div class="who rv" style="--d:3">
       <img src="assets/res/res-logo-web.png" alt="Rising Empire Studios logo">
-      <div><b>Garett Kiley</b><i>CEO &amp; Co-Founder, Rising Empire Studios</i><a href="mailto:ridge@risingempirestudios.com">ridge@risingempirestudios.com</a></div>
+      <div><b>Ridge Kiley</b><i>CEO &amp; Co-Founder, Rising Empire Studios</i><a href="mailto:ridge@risingempirestudios.com">ridge@risingempirestudios.com</a></div>
     </div>
     <a class="btn hot rv" style="--d:4" href="mailto:ridge@risingempirestudios.com?subject=NacelleVerse%20TCG%20Partnership%20Meeting">Schedule a meeting</a>
   </div>
@@ -433,7 +451,7 @@
 })();
 </script>
 
-<script src="data.js?v=2"></script>
-<script src="main.js?v=2"></script>
+<script src="data.js?v=3"></script>
+<script src="main.js?v=3"></script>
 </body>
 </html>

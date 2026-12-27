@@ -2,18 +2,20 @@
 import sys, shutil, html, re
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
-from cards_data import CARDS, PROP
+from cards_data import CARDS, PROP, GEM
 from playwright.sync_api import sync_playwright
 from PIL import Image
 R = Path('/workspace/nacelleverse-tcg-proposal-79a0547bdb')
 OUT = R/'assets/cards'; WEB = OUT/'web'; OUT.mkdir(parents=True, exist_ok=True); WEB.mkdir(parents=True, exist_ok=True)
 ART = (R/'assets/art').as_uri(); FONTS = (R/'fonts').as_uri(); RES = (R/'assets/res/res-logo.png').as_uri()
-KW = ['Crossover','Obstruct','Mount','Swift','Power Shift','Tele-Bond','Clash Card','Clash Phase','Contender','Trap','Resource','Action (2)']
+KWS = ['Close Combat.','Superspeed.','Breakthrough','Interception','Undisputed','Flight','Ambush','Safeguard','Temper']
 def rules(t):
     t = html.escape(t)
-    t = re.sub(r'(^|\. )([A-Z][A-Za-z\' ()0-9,+/&;-]{1,40}?):', lambda m: m.group(1)+'<b>'+m.group(2)+':</b>', t)
-    for kw in ['Obstruct.','Swift.']:
+    for trig in ['Trigger - Attack:','Trigger - Enter:','Counter - Trap:']:
+        t = t.replace(trig, '<b>'+trig+'</b>')
+    for kw in KWS:
         t = t.replace(kw, '<b class="kw">'+kw+'</b>')
+    t = re.sub(r'(^|\. )(Engage \d resources?:)', lambda m: m.group(1)+'<b>'+m.group(2)+'</b>', t)
     return t
 
 HEX = '''<svg viewBox="0 0 200 200" class="bsvg"><defs>
@@ -144,13 +146,79 @@ html,body{width:1200px;height:1600px;background:transparent;overflow:hidden}
 .gold .sub span{background:rgba(40,24,2,.9);color:#ffe58a;border-color:#ffe58a}
 .gold .rules{background:rgba(255,248,222,.95);border-color:#b8801c}
 .gold .foot{color:#ffe9a6}
+
+/* ===== v3 Clash System CR 8.0 card anatomy ===== */
+.bdg,.cost,.atk,.def,.inkstamp,.cosstamp{display:none!important}
+.ink .art img{transform:translateY(130px) scale(1.0);-webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.6) 3%,#000 7%,#000 100%);mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.6) 3%,#000 7%,#000 100%)}
+.tr{position:absolute;z-index:6;right:44px;top:44px;display:flex;flex-direction:column;align-items:center;gap:10px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.65))}
+.banner{height:66px;padding:0 34px;display:flex;align-items:center;justify-content:center;font-family:Russo;font-size:34px;letter-spacing:.16em;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.6);
+ background:linear-gradient(180deg,var(--c2),var(--c1));border:4px solid rgba(255,255,255,.9);border-radius:14px;clip-path:polygon(16px 0,100% 0,calc(100% - 16px) 100%,0 100%)}
+.med{position:relative;width:168px;height:168px}
+.med svg{position:absolute;inset:0;width:100%;height:100%}
+.med .n{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Russo;font-size:80px;line-height:1;color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.65),0 0 18px rgba(0,0,0,.5);padding-bottom:4px}
+.gems{display:flex;gap:12px;margin-top:-2px}
+.gem{width:38px;height:38px;transform:rotate(45deg);border:3px solid #fff;border-radius:6px;box-shadow:0 0 12px rgba(0,0,0,.6),inset 0 0 8px rgba(255,255,255,.5)}
+.aff{height:46px;padding:0 20px;border-radius:24px;display:flex;align-items:center;gap:10px;background:rgba(6,9,24,.86);border:3px solid var(--c3);font-family:Barlow;font-weight:800;font-size:24px;letter-spacing:.12em;color:#fff;white-space:nowrap}
+.aff i{width:14px;height:14px;border-radius:50%;background:var(--c3);box-shadow:0 0 10px var(--c3)}
+.rules{top:1190px;height:232px;padding:16px 30px 16px 64px;flex-direction:column;justify-content:center;gap:12px;align-items:stretch}
+.rules .rw{display:flex;align-items:center;gap:16px}
+.rules .rw p{flex:1}
+.thr{flex:0 0 76px;height:76px;margin-left:-104px;display:flex;align-items:center;justify-content:center;font-family:Russo;font-size:34px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.6);
+ clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(180deg,#fff,#9aa7bf);position:relative}
+.thr::before{content:'';position:absolute;inset:5px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:radial-gradient(circle at 40% 30%,#ff8a4a,#b8261a 60%,#3a0806)}
+.thr.t2::before{background:radial-gradient(circle at 40% 30%,#ffe07a,#c78a14 60%,#4a2a02)}
+.thr span{position:relative}
+.rules.clash{padding-left:34px}
+.stat{position:absolute;z-index:6;left:40px;bottom:38px;width:476px;height:120px;border-radius:62px;display:flex;overflow:hidden;border:5px solid #eef3ff;box-shadow:0 10px 20px rgba(0,0,0,.6),inset 0 0 0 3px rgba(0,0,0,.5)}
+.stat>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.stat .a{background:radial-gradient(circle at 40% 30%,#ff7a3a,#b8261a 62%,#3a0806)}
+.stat .d{background:radial-gradient(circle at 60% 30%,#5fb4ff,#1f4f9a 62%,#07152e);border-left:4px solid #eef3ff}
+.stat b{font-family:Russo;font-weight:400;font-size:62px;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.6)}
+.stat b.sm{font-size:46px}
+.stat small{font-family:Barlow;font-weight:800;font-size:23px;letter-spacing:.16em;color:#fff;margin-top:4px}
+.meta{position:absolute;z-index:6;right:44px;bottom:40px;width:600px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-family:Barlow;font-weight:800;color:#fff;text-shadow:0 2px 4px #000}
+.meta .m1{font-size:30px;letter-spacing:.14em;display:flex;align-items:center;gap:12px}
+.meta .m1 i{width:22px;height:22px;transform:rotate(45deg);background:var(--c2);border:3px solid #fff;border-radius:4px}
+.meta .m2{font-size:24px;letter-spacing:.14em;opacity:.92}
+.meta .m3{font-weight:600;font-size:19px;letter-spacing:.1em;opacity:.75;display:flex;align-items:center;gap:8px}
+.meta .m3 img{height:26px}
+.foot{display:none}
+.serial{right:auto;left:50%;top:930px;transform:translateX(-50%);font-size:36px;padding:8px 26px}
+/* tier variants of the new anatomy */
+.foil .banner{background:linear-gradient(115deg,#ff3d6e,#ffb43a,#3dffa8,#3ad8ff,#7a5cff,#ff3dd8)}
+.fullart .banner{background:linear-gradient(180deg,#2fa65a,#0f3a22)}
+.ink .banner{background:#fff;color:#0b0b0b;border-color:#000;text-shadow:2px 2px 0 #ffd33a}
+.ink .aff{background:#0b0b0b;border-color:#ffd33a;color:#ffd33a}
+.ink .meta{color:#0b0b0b;text-shadow:none}.ink .meta .m1 i{background:#e02828;border-color:#000}
+.ink .stat{border-color:#000;box-shadow:8px 8px 0 #000}.ink .stat .d{border-left-color:#000}
+.chrome .banner{background:linear-gradient(135deg,#ffffff,#8796ad 30%,#f2f7ff 50%,#4a586e 72%,#e8f1ff);color:#0b1020;text-shadow:0 1px 0 #fff;border-color:#00f5ff;box-shadow:0 0 22px #ff2ad4}
+.chrome .stat{border-color:#e6f6ff;box-shadow:0 0 26px rgba(0,245,255,.8),0 10px 20px rgba(0,0,0,.6)}
+.chrome .aff{border-color:#ff2ad4;box-shadow:0 0 14px rgba(255,42,212,.7)}
+.chrome .meta{color:#c9f6ff}
+.cosmic .banner{background:linear-gradient(90deg,#3d1896,#146cc8);border-color:#f0c966;box-shadow:0 0 22px rgba(140,90,255,.9)}
+.cosmic .stat{border-color:#f0c966;box-shadow:0 0 26px rgba(140,90,255,.85),0 10px 20px rgba(0,0,0,.6)}
+.cosmic .aff{border-color:#f0c966}
+.cosmic .meta{color:#efe6ff}
+.gold .banner{background:linear-gradient(135deg,#fff7cf,#e6b53a 45%,#fff1b0 60%,#b9801c);color:#3a2404;text-shadow:0 1px 0 rgba(255,250,220,.8);border-color:#fff3c0}
+.gold .stat{border-color:#ffe58a;box-shadow:0 0 26px rgba(255,214,110,.75),0 10px 20px rgba(0,0,0,.6)}
+.gold .aff{border-color:#ffe58a;color:#ffe58a}
+.gold .meta{color:#ffe9a6}
 '''
 
 FIT = '''<script>
 (async()=>{await document.fonts.ready;await new Promise(r=>setTimeout(r,300));
 const h=document.querySelector('.title h1');let s=74;while(h.scrollWidth>h.parentElement.clientWidth-60&&s>40){s-=2;h.style.fontSize=s+'px'}
-const p=document.querySelector('.rules p');let f=31;while(p.scrollHeight>p.parentElement.clientHeight-30&&f>22){f-=1;p.style.fontSize=f+'px'}
+const box=document.querySelector('.rules');const ps=box.querySelectorAll('p');let f=31;
+const over=()=>box.scrollHeight>box.clientHeight+1;
+while(over()&&f>21){f-=1;ps.forEach(p=>p.style.fontSize=f+'px')}
 document.body.dataset.ready=1})();</script>'''
+
+MED = '''<svg viewBox="0 0 200 200"><defs>
+<linearGradient id="mr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="RIM1"/><stop offset=".5" stop-color="RIM2"/><stop offset="1" stop-color="RIM3"/></linearGradient>
+<radialGradient id="mf" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="FILL1"/><stop offset="1" stop-color="FILL2"/></radialGradient></defs>
+<circle cx="100" cy="100" r="96" fill="url(#mr)"/><circle cx="100" cy="100" r="80" fill="url(#mf)" stroke="rgba(0,0,0,.6)" stroke-width="4"/>
+<path d="M40 86 A62 62 0 0 1 160 86 Z" fill="rgba(255,255,255,.14)"/></svg>'''
+COSTFILL = ('#ff8a5a','#7a1010')
 
 def card_html(c):
     col = PROP[c['pill']]; t = c['tier']
@@ -161,26 +229,39 @@ def card_html(c):
     layers = ''
     if full: layers += '<div class="topshade"></div><div class="shade"></div>'
     if t=='foil': layers += '<div class="holo"></div><div class="holo2"></div><div class="sparkle"></div>'
-    if t=='ink': layers = '<div class="spot"></div><div class="panel"></div><div class="shade" style="height:600px;background:linear-gradient(0deg,rgba(244,239,226,.9),rgba(244,239,226,0))"></div><div class="inkstamp">COMIC INK VARIANT</div>'
+    if t=='ink': layers = '<div class="spot"></div><div class="panel"></div><div class="shade" style="height:600px;background:linear-gradient(0deg,rgba(244,239,226,.9),rgba(244,239,226,0))"></div>'
     if t=='chrome': layers += '<div class="scan"></div><div class="chromesheen"></div><div class="chromeframe"></div><div class="neon"></div>'
-    if t=='cosmic': layers += '<div class="nebula"></div><div class="stars"></div><svg class="constellation" viewBox="0 0 1200 1600"><g stroke="#ffd97a" stroke-width="2" fill="#fff7d6" opacity=".7"><line x1="120" y1="260" x2="260" y2="190"/><line x1="260" y1="190" x2="380" y2="280"/><circle cx="120" cy="260" r="5"/><circle cx="260" cy="190" r="6"/><circle cx="380" cy="280" r="4"/><line x1="880" y1="210" x2="1040" y2="280"/><line x1="1040" y1="280" x2="960" y2="410"/><circle cx="880" cy="210" r="5"/><circle cx="1040" cy="280" r="6"/><circle cx="960" cy="410" r="4"/><circle cx="180" cy="840" r="5"/><line x1="180" y1="840" x2="96" y2="960"/><circle cx="96" cy="960" r="4"/><circle cx="1060" cy="790" r="5"/><line x1="1060" y1="790" x2="1110" y2="920"/><circle cx="1110" cy="920" r="4"/></g></svg><div class="irid"></div><div class="cosstamp">COSMIC VARIANT</div>'
+    if t=='cosmic': layers += '<div class="nebula"></div><div class="stars"></div><svg class="constellation" viewBox="0 0 1200 1600"><g stroke="#ffd97a" stroke-width="2" fill="#fff7d6" opacity=".7"><line x1="120" y1="260" x2="260" y2="190"/><line x1="260" y1="190" x2="380" y2="280"/><circle cx="120" cy="260" r="5"/><circle cx="260" cy="190" r="6"/><circle cx="380" cy="280" r="4"/><line x1="880" y1="210" x2="1040" y2="280"/><line x1="1040" y1="280" x2="960" y2="410"/><circle cx="880" cy="210" r="5"/><circle cx="1040" cy="280" r="6"/><circle cx="960" cy="410" r="4"/><circle cx="180" cy="840" r="5"/><line x1="180" y1="840" x2="96" y2="960"/><circle cx="96" cy="960" r="4"/><circle cx="1060" cy="790" r="5"/><line x1="1060" y1="790" x2="1110" y2="920"/><circle cx="1110" cy="920" r="4"/></g></svg><div class="irid"></div>'
     if t=='gold': layers += '<div class="goldwash"></div><div class="goldsheen"></div><div class="goldgrain"></div><div class="sparkle" style="opacity:.75"></div>'
     frame = '' if full else '<div class="base"></div><div class="dots"></div><div class="inner"></div>'
     if t=='ink': frame = '<div class="base"></div>'
-    serial = '<div class="serial">001/100</div>' if t=='gold' else ''
-    v = lambda x: ' sm' if len(x)>3 else ''
+    serial = '<div class="serial">SERIALIZED 001/100</div>' if t=='gold' else ''
+    aff = f'<div class="aff"><i></i>{c["pill"]}</div>'
+    if c['ctype']=='Contender':
+        tr = f'<div class="tr"><div class="banner">CONTENDER</div><div class="med">{rim(MED,t,col)}<div class="n">{c["health"]}</div></div>{aff}</div>'
+    else:
+        g0 = GEM[c['gems'][0]]
+        cost = rim(HEX,t,(COSTFILL[1],None,COSTFILL[0])) if c['gems'][0]=='Red' else rim(HEX,t,(g0[2],None,g0[0]))
+        gems = ''.join(f'<div class="gem" style="background:radial-gradient(circle at 35% 30%,{GEM[g][0]},{GEM[g][1]} 60%,{GEM[g][2]})"></div>' for g in c['gems'])
+        tr = f'<div class="tr"><div class="med">{cost}<div class="n">{c["cost"]}</div></div><div class="gems">{gems}</div>{aff}</div>'
+    rows = ''
+    k = 0
+    for th, tx in c['abilities']:
+        badge = ''
+        if th:
+            k += 1; badge = f'<div class="thr{" t2" if k==2 else ""}"><span>{th}</span></div>'
+        rows += f'<div class="rw">{badge}<p>{rules(tx)}</p></div>'
+    rcls = 'rules' + ('' if c['ctype']=='Contender' else ' clash')
+    sm = ' class="sm"' if len(c['attack'])>3 else ''
     return f'''<!doctype html><html><head><meta charset="utf-8"><style>{CSS.replace('FONTS',FONTS)}</style></head><body>
 <div class="card {'full ' if full else ''}{t}" style="--c1:{col[0]};--c2:{col[1]};--c3:{col[2]}">
  {frame}{art}{layers}
- <div class="bdg cost">{rim(HEX,t,col)}<div class="v{v(c['cost'][0])}">{c['cost'][0]}</div><div class="l">{c['cost'][1]}</div></div>
- <div class="pill"><i></i>{c['pill']}</div>{serial}
+ {tr}{serial}
  <div class="title"><h1>{html.escape(c['name'])}</h1></div>
- <div class="sub"><span>{html.escape(c['type'].upper())}</span></div>
- <div class="rules"><p>{rules(c['text'])}</p></div>
- <div class="bdg atk">{rim(ATK,t,col)}<div class="v{v(c['left'][0])}">{c['left'][0]}</div><div class="l">{c['left'][1]}</div></div>
- <div class="bdg def">{rim(DEF,t,col)}<div class="v{v(c['right'][0])}">{c['right'][0]}</div><div class="l">{c['right'][1]}</div></div>
- <div class="foot">{c['num']} · {c['rarity'].upper()}</div>
- <div class="foot foot2"><img src="{RES}">RISING EMPIRE STUDIOS · © THE NACELLE COMPANY</div>
+ <div class="sub"><span>{html.escape(c['sub'].upper())}</span></div>
+ <div class="{rcls}">{rows}</div>
+ <div class="stat"><div class="a"><b{sm}>{c['attack']}</b><small>ATTACK</small></div><div class="d"><b>{c['defense']}</b><small>DEFENSE</small></div></div>
+ <div class="meta"><div class="m1"><i></i>{c['ctype'].upper()} · {c['pill']}</div><div class="m2">{c['num']} · {c['rarity'].upper()}</div><div class="m3"><img src="{RES}">RISING EMPIRE STUDIOS · © THE NACELLE COMPANY</div></div>
 </div>{FIT}</body></html>'''
 
 tmp = R/'_src/cardhtml'; tmp.mkdir(parents=True, exist_ok=True)
