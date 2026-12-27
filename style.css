@@ -239,7 +239,7 @@ html{overflow-x:hidden}
 .nav .brand{flex:0 0 auto;display:flex;align-items:center;min-width:0;padding-left:2px}
 .nav .brand img{display:block;max-width:56vw;height:26px;object-fit:contain;object-position:left center}
 @media (max-width:600px){.nav{padding:12px 16px 12px 18px}.nav .brand img{height:22px}}
-#fx{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:45;pointer-events:none;mix-blend-mode:screen}
+#fx{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:1;pointer-events:none;mix-blend-mode:screen}
 .s::after{background-image:radial-gradient(rgba(255,255,255,.05) 1.6px,transparent 2px),radial-gradient(ellipse 60% 42% at 50% 30%,rgba(255,61,216,.20),transparent 70%),radial-gradient(ellipse 48% 38% at 22% 78%,rgba(58,216,255,.18),transparent 70%),radial-gradient(ellipse 40% 34% at 82% 70%,rgba(255,212,90,.12),transparent 70%);
  background-size:16px 16px,100% 100%,100% 100%,100% 100%;animation:neonpulse 4.5s ease-in-out infinite}
 @keyframes neonpulse{0%,100%{opacity:.5}50%{opacity:1}}
@@ -320,3 +320,13 @@ html{overflow-x:hidden}
   .fan{margin-top:32px;height:222px}
   .fan img{width:164px}
 }
+
+
+/* v10: hidden reverse face must not occupy layout (img{display:block} overrode the hidden attribute) */
+#ci-img-b[hidden],.ci-faces[hidden]{display:none}
+
+/* v10: cosmic fx sits in the background layer, behind section art overlays and all content */
+footer{position:relative;z-index:2}
+
+/* v10: Outlier badge as a rounded pill that fits the word */
+.kscard .badge{width:auto;height:auto;border-radius:999px;display:inline-block;padding:5px 14px;background:var(--mag);font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:12.5px;letter-spacing:.14em;line-height:1.2;white-space:nowrap;box-shadow:3px 3px 0 #000}
