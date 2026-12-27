@@ -310,8 +310,8 @@
 (function(){
   /* Email entry gate + invisible visit tracking: entered email and time, open time, active time on page, link tag (?r=), device. */
   try{
-  var TOPIC='res-nacelleverse-tcg-pitch-v2', PK='MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAp7CqXQgK0KzijUB+VbOg4s+s/MGjIx6NypL5oNx+0JWY7E+vc/ep9T/C8FcP3qrDNghBI95AEsP8PptbMHTW9B3fJK5U5EyKrPPq707zL6SOt5/MfzxGldFolVGRgPUUVlUnRG7t0GK70rGD+vI1cpqw2pkb6r0/2l5h56hgD8AxIcWaT0lRLzligBTWUY1INRwOBSnk90TlV1G2WlB6ksByzzcX0VIo/FjumkuB6qvUNK+J8kMjRi0ywMKN43nsYv2b3qgGD/gRNTcUFnYA4EJnMHf6P/p1tT7aAEPsjD3jZEyd+qOxxJOmkc7xIiGaEpkHP9d1fOnZAzgNyd6BrwIDAQAB';
-  var ENDPOINT='https://ntfy.adminforge.de/'+TOPIC, HEARTBEAT_MS=30000;
+  var DECK='nacelleverse-tcg-proposal-79a0547bdb', PK='MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtX7870+SKqlvlIOGNsOy6FggVmNcJK/i43K1mXQWDiow+jH7az1hV75Ef6QLBbpd+SjnTOZDwgloIXTBjDIM6zpLo14wmosfP5WU6TcuL4LDKwrzaTPqw/Qd+3jyhQhSqvVeWIAyqHuqbyubOVn7EPqWmJ4lfZN+w2JjzyvaC2DnWdhDHv7vRSRMdIwejjLzAq5pXSSZREYRNqNKIFTjYErl+kjm9BN7v3RCOc/0tWYzpm4HAEsXqMnHLk0xL1ceIaSpk8JzKbhJIiHCyQM2xt/2oLGqSoZ9A8HhNHbpDCVVt/z74awmY+tEt6eNYTSsi3mcAMCDEG+euHjyHA42DwIDAQAB';
+  var ENDPOINT='https://docs.google.com/forms/d/e/1FAIpQLSerH9TJMAbpmtCKnDBHps0cnnRdG-SYGaHZzHLEgR3hteR7jw/formResponse', FIELD='entry.931489162', HEARTBEAT_MS=60000;
   var KEY_EMAIL='nv_email', KEY_EMAIL_AT='nv_email_at', KEY_BROWSER='nv_browser';
   var root=document.documentElement, gate=document.getElementById('coc-gate');
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
@@ -330,27 +330,28 @@
   var vid=uuid(), openedAt=null, openedMs=0;
   var locked=true, totalActive=0, lastTick=0, sections=[], spent={}, inView=new Set(), lastSentActive=-1, sealed=null, maxScroll=0;
   var LABELS={top:'Hero / cover',opportunity:'The opportunity',worlds:'The worlds',engine:'Clash System',cards:'Cards',gameplay:'Gameplay',products:'Products',synergy:'Cross-category synergy',gtm:'Go-to-market',roadmap:'Roadmap',team:'Leadership',contact:'Contact'};
-  var enc=null;
+  var pubKey=null;
   var cryptoReady=(function(){
     try{
       if(!(window.crypto&&crypto.subtle))return Promise.resolve();
       var der=Uint8Array.from(atob(PK),function(c){return c.charCodeAt(0);});
-      return crypto.subtle.importKey('spki',der,{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']).then(function(pub){
-        return crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt']).then(function(k){
-          return crypto.subtle.exportKey('raw',k).then(function(raw){return crypto.subtle.encrypt({name:'RSA-OAEP'},pub,raw);}).then(function(wk){enc={k:k,wk:b64(wk)};});
-        });
-      }).catch(function(){});
+      return crypto.subtle.importKey('spki',der,{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']).then(function(pub){pubKey=pub;}).catch(function(){});
     }catch(e){return Promise.resolve();}
   })();
   function seal(obj){
-    if(!enc)return Promise.reject(new Error('no crypto'));
-    var iv=crypto.getRandomValues(new Uint8Array(12));
-    return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},enc.k,new TextEncoder().encode(JSON.stringify(obj))).then(function(ct){return 'v1.'+enc.wk+'.'+b64(iv)+'.'+b64(ct);});
+    if(!pubKey)return Promise.reject(new Error('no crypto'));
+    return crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt']).then(function(k){
+      var iv=crypto.getRandomValues(new Uint8Array(12));
+      return crypto.subtle.exportKey('raw',k).then(function(raw){return crypto.subtle.encrypt({name:'RSA-OAEP'},pubKey,raw);}).then(function(wk){
+        return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,new TextEncoder().encode(JSON.stringify(obj))).then(function(ct){return 'v1.'+b64(wk)+'.'+b64(iv)+'.'+b64(ct);});
+      });
+    });
   }
-  function beacon(body){try{if(navigator.sendBeacon)navigator.sendBeacon(ENDPOINT,new Blob([body],{type:'text/plain'}));}catch(e){}}
-  function post(body){
+  function post(url,body){
     if(!body)return;
-    try{fetch(ENDPOINT,{method:'POST',body:body,keepalive:true,headers:{'Content-Type':'text/plain'}}).then(function(r){if(!r.ok)beacon(body);}).catch(function(){beacon(body);});}catch(e){beacon(body);}
+    var fb=FIELD+'='+encodeURIComponent(body);
+    try{if(navigator.sendBeacon&&navigator.sendBeacon(url,new Blob([fb],{type:'application/x-www-form-urlencoded'})))return;}catch(e){}
+    try{fetch(url,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'application/x-www-form-urlencoded'},body:fb});}catch(e){}
   }
   function setupSections(){
     Object.keys(LABELS).forEach(function(id){var el=document.getElementById(id);if(el){sections.push({label:LABELS[id],el:el});spent[LABELS[id]]=0;}});
@@ -375,7 +376,7 @@
   function payload(kind){
     var secs={};Object.keys(spent).forEach(function(k){if(spent[k]>=1)secs[k]=Math.round(spent[k]);});
     var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
-    return {kind:kind,visit_id:vid,browser_id:browser,email:email,email_entered_at:emailAt||openedAt,entered_now:enteredNow,returning:returning,tag:tag,
+    return {deck:DECK,kind:kind,visit_id:vid,browser_id:browser,email:email,email_entered_at:emailAt||openedAt,entered_now:enteredNow,returning:returning,tag:tag,r:tag,
       page_opened_at:pageOpenedAt,opened_at:openedAt,sent_at:new Date().toISOString(),
       active_seconds:Math.round(totalActive),elapsed_seconds:openedMs?Math.round((Date.now()-openedMs)/1000):0,sections:secs,max_scroll_pct:maxScroll,
       user_agent:navigator.userAgent.slice(0,250),referrer:(document.referrer||'').slice(0,200),screen:screen.width+'x'+screen.height,
@@ -388,10 +389,10 @@
     if(!force&&a===lastSentActive)return;
     lastSentActive=a;
     var p=payload(kind);
-    cryptoReady.then(function(){return seal(p);}).then(post).catch(function(){});
+    cryptoReady.then(function(){return seal(p);}).then(function(b){post(ENDPOINT,b);}).catch(function(){});
   }
   function refreshSnapshot(){
-    if(!email||locked||!enc)return;
+    if(!email||locked||!pubKey)return;
     tick();
     seal(payload('close')).then(function(b){sealed={body:b,active:Math.round(totalActive)};}).catch(function(){});
   }
@@ -400,7 +401,7 @@
     if(!email||locked)return;
     var nowMs=Date.now(); if(nowMs-lastHide<1500)return; lastHide=nowMs;
     tick();
-    if(sealed&&sealed.active!==lastSentActive){post(sealed.body);lastSentActive=sealed.active;}
+    if(sealed&&sealed.active!==lastSentActive){post(ENDPOINT,sealed.body);lastSentActive=sealed.active;}
     send('hidden',true);
   }
   function unlock(em){

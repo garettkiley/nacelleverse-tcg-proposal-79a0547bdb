@@ -1,5 +1,6 @@
 
 import shutil, json, re
+from urllib.parse import parse_qs
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 R=Path('/workspace/nacelleverse-tcg-proposal-79a0547bdb'); TMP=R/'_src/qa'; TMP.mkdir(parents=True,exist_ok=True)
@@ -20,11 +21,11 @@ with sync_playwright() as p:
         posts=[]
         def h(route):
             posts.append(route.request.post_data or ''); route.fulfill(status=200,body='')
-        ctx.route(re.compile(r'.*ntfy\.adminforge\.de.*'),h)
+        ctx.route(re.compile(r'.*(ntfy\.adminforge\.de|docs\.google\.com/forms).*'),h)
         pg=ctx.new_page(); errs=[]
         pg.on('pageerror',lambda e: errs.append('pageerror: '+str(e)))
         pg.on('console',lambda m: errs.append('console.'+m.type+': '+m.text) if m.type=='error' else None)
-        pg.on('requestfailed',lambda r: errs.append('requestfailed: '+r.url) if 'ntfy.adminforge' not in r.url else None)
+        pg.on('requestfailed',lambda r: errs.append('requestfailed: '+r.url) if 'ntfy.adminforge' not in r.url and 'docs.google.com/forms' not in r.url else None)
         pg.goto(URL,wait_until='load'); pg.wait_for_timeout(1200)
         g=dict(visible=pg.evaluate("!document.getElementById('coc-gate').hidden"),locked=pg.evaluate("document.documentElement.classList.contains('coc-locked')"))
         g['logo_offset']=pg.evaluate("(()=>{const r=document.querySelector('#coc-gate .coc-logo').getBoundingClientRect();return Math.round((r.left+r.right)/2-window.innerWidth/2)})()")
@@ -35,7 +36,7 @@ with sync_playwright() as p:
         pg.check('#coc-gate input[name=consent]'); pg.click('#coc-gate .coc-btn'); pg.wait_for_timeout(1500)
         g['unlocked']=pg.evaluate("document.getElementById('coc-gate').hidden && !document.documentElement.classList.contains('coc-locked')")
         g['stored']=pg.evaluate("localStorage.getItem('coc_email')")
-        g['tracking_posts']=len(posts); g['payload_encrypted']=all(x.startswith('v1.') for x in posts) if posts else None
+        g['tracking_posts']=len(posts); g['payload_encrypted']=all((parse_qs(x).get('entry.931489162') or [x])[0].startswith('v1.') for x in posts) if posts else None
         hgt=pg.evaluate('document.documentElement.scrollHeight'); y=0
         while y<hgt:
             pg.evaluate(f'window.scrollTo(0,{y})'); pg.wait_for_timeout(110); y+=vp['height']//2; hgt=pg.evaluate('document.documentElement.scrollHeight')

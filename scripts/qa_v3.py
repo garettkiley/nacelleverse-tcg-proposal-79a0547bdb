@@ -17,7 +17,7 @@ def save(png_bytes, name, maxw=None):
     (Q/name).write_bytes(b.getvalue()); print('saved',name,im.size,b.tell()//1024,'KB q',q)
 def prep(ctx):
     ctx.add_init_script("try{localStorage.setItem('coc_email','qa@example.com')}catch(e){}")
-    ctx.route('**/*ntfy*/**', lambda r: r.abort()); ctx.route('https://**', lambda r: r.abort() if 'ntfy' in r.request.url else r.continue_())
+    ctx.route('**/*ntfy*/**', lambda r: r.abort()); ctx.route('**/*docs.google.com/forms*/**', lambda r: r.abort()); ctx.route('https://**', lambda r: r.abort() if 'ntfy' in r.request.url or 'docs.google.com/forms' in r.request.url else r.continue_())
 def clean(pg,on=True):
     pg.evaluate("""(on)=>{document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));document.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager');
       let s=document.getElementById('qa-hide');if(on&&!s){s=document.createElement('style');s.id='qa-hide';s.textContent='.nav,#progress{visibility:hidden!important}';document.head.appendChild(s);}if(!on&&s)s.remove();}""",on)
