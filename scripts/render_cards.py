@@ -149,7 +149,7 @@ html,body{width:1200px;height:1600px;background:transparent;overflow:hidden}
 
 /* ===== v3 Clash System CR 8.0 card anatomy ===== */
 .bdg,.cost,.atk,.def,.inkstamp,.cosstamp{display:none!important}
-.ink .art img{transform:translateY(130px) scale(1.0);-webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.6) 3%,#000 7%,#000 100%);mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.6) 3%,#000 7%,#000 100%)}
+.ink .art img{transform:none;-webkit-mask-image:none;mask-image:none}
 .tr{position:absolute;z-index:6;right:44px;top:44px;display:flex;flex-direction:column;align-items:center;gap:10px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.65))}
 .banner{height:66px;padding:0 34px;display:flex;align-items:center;justify-content:center;font-family:Russo;font-size:34px;letter-spacing:.16em;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.6);
  background:linear-gradient(180deg,var(--c2),var(--c1));border:4px solid rgba(255,255,255,.9);border-radius:14px;clip-path:polygon(16px 0,100% 0,calc(100% - 16px) 100%,0 100%)}
