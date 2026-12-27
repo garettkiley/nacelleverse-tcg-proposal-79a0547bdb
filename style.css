@@ -299,3 +299,24 @@ html{overflow-x:hidden}
 .styles li b{display:block;color:#ffd45a;font-size:13px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
 .syn-list .opt{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:2px 8px;margin-left:6px;border-radius:999px;border:1px solid var(--cy);color:var(--cy);vertical-align:middle}
 .opt-note{margin-top:16px;font-size:13px;color:var(--mut);font-style:italic}
+
+/* v8 mobile hero: bring the official card fan into the first screen */
+@media (max-width:640px){
+  .hero{padding-top:84px;padding-bottom:40px}
+  .hero .presented{margin-bottom:4px}
+  .hero .lockup{margin-top:8px;margin-bottom:8px}
+  .hero h1{font-size:30px;line-height:1.05}
+  .hero .lead{font-size:14px;line-height:1.45;margin-top:10px}
+  .hero .cta-row{margin-top:16px}
+  .fan{margin-top:16px;height:250px}
+}
+
+/* v9: light RES lockup + consistent clearance between CTA row and the floating fan (bob2 lifts 16px) */
+@media (max-width:640px){
+  .fan{margin-top:34px;height:236px}
+  .fan img{width:176px}
+}
+@media (max-width:380px){
+  .fan{margin-top:32px;height:222px}
+  .fan img{width:164px}
+}
