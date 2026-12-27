@@ -25,14 +25,14 @@ if(cv){var cx=cv.getContext('2d'),W=0,H=0,P=[],dpr=Math.min(2,window.devicePixel
   requestAnimationFrame(tick);})();}
 /* cards */
 var grid=document.getElementById('card-grid');
-var ids={cl:'ci-cost-l',img:'ci-img',tier:'ci-tier',rarity:'ci-rarity',name:'ci-name',role:'ci-role',cost:'ci-cost',left:'ci-left',right:'ci-right',tt:'ci-trig-t',tp:'ci-trig-p',lore:'ci-lore'},I={};
+var ids={cl:'ci-cost-l',img:'ci-img',tier:'ci-tier',rarity:'ci-rarity',name:'ci-name',role:'ci-role',cost:'ci-cost',left:'ci-left',right:'ci-right',tt:'ci-trig-t',tp:'ci-trig-p'},I={};
 Object.keys(ids).forEach(function(k){I[k]=document.getElementById(ids[k]);});
-function show(c,el){if(!c)return;I.img.src='assets/cards/'+c.slug+'.jpg?v=4';I.cl.textContent=c.costLabel;I.img.alt=c.name+' card';I.tier.textContent=c.tier.split(' · ')[1];I.rarity.textContent=c.rarity;I.name.textContent=c.name;I.role.textContent=c.role;I.cost.textContent=c.cost;I.left.textContent=c.left;I.right.textContent=c.right;I.tt.textContent=c.trigTitle;I.tp.textContent=c.text;I.lore.textContent=c.lore;
+function show(c,el){if(!c)return;I.img.src='assets/cards/'+c.slug+'.jpg?v=7';I.cl.textContent=c.costLabel;I.img.alt=c.name+' card';I.tier.textContent=c.tier.split(' · ')[1];I.rarity.textContent=c.rarity;I.name.textContent=c.name;I.role.textContent=c.role;I.cost.textContent=c.cost;I.left.textContent=c.left;I.right.textContent=c.right;I.tt.textContent=c.trigTitle;I.tp.textContent=c.text+(c.back?' Reverse, '+c.back.name+': '+c.back.text:'');var B=document.getElementById('ci-img-b'),FW=document.getElementById('ci-faces'),WR=document.getElementById('ci-wrap');if(B){B.hidden=!c.back;FW.hidden=!c.back;WR.classList.toggle('dual',!!c.back);if(c.back){B.src='assets/cards/'+c.back.slug+'.jpg?v=7';I.right.textContent=c.right;I.left.textContent=c.left.replace(' ATTACK','')+' // '+c.back.left;}}
  grid.querySelectorAll('.tcard').forEach(function(t){t.classList.toggle('active',t===el);});}
 var TC={'Standard':'#b9c3e6','Rainbow Holo Foil':'#3ad8ff','Borderless Full Art':'#2fa65a'},CC={'ink':'#ffffff','chrome':'#ff3dd8','cosmic':'#9f7bff','gold':'#ffd45a'};
-if(grid){D.cards.forEach(function(c,i){var t=document.createElement('div');var kind=c.slug==='great-garloo'?'ink':c.slug==='vinnie'?'chrome':c.slug==='lord-power'?'cosmic':c.slug==='throttle-gold'?'gold':'';
+if(grid){D.cards.forEach(function(c,i){var t=document.createElement('div');var kind=c.slug==='soraya-aviram'?'ink':c.slug==='vinnie'?'chrome':c.slug==='lord-power'?'cosmic':c.slug==='throttle-gold'?'gold':'';
  t.className='tcard rv'+(c.group==='Chase'?' chase':'');t.style.setProperty('--tc',TC[c.group]||CC[kind]||'#ffd45a');t.style.setProperty('--d',i%4);t.tabIndex=0;t.setAttribute('role','button');t.setAttribute('aria-label','Inspect '+c.name);
- t.innerHTML='<img src="assets/cards/web/'+c.slug+'.webp?v=4" alt="'+c.name+' sample card" loading="lazy" width="600" height="800"><span class="shine'+(kind?' s-'+kind:(c.group==='Rainbow Holo Foil'?' s-foil':(c.group==='Borderless Full Art'?' s-full':' s-std')))+'" style="--sd:'+(i*0.55).toFixed(2)+'s"></span><span class="glare"></span><span class="tag">'+c.tier.split(' · ')[1].replace(' Variant Chase','').replace(' Foil Chase','').replace('24K Gold Serialized 001/100','24K Gold 001/100')+'</span>';
+ t.innerHTML='<img src="assets/cards/web/'+c.slug+'.webp?v=7" alt="'+c.name+' sample card" loading="lazy" width="600" height="800">'+(c.back?'<img class="face-b" src="assets/cards/web/'+c.back.slug+'.webp?v=7" alt="'+c.back.name+' reverse face" loading="lazy" width="600" height="800"><span class="dual-tag">Double-Sided</span>':'')+'<span class="shine'+(kind?' s-'+kind:(c.group==='Rainbow Holo Foil'?' s-foil':(c.group==='Borderless Full Art'?' s-full':' s-std')))+'" style="--sd:'+(i*0.55).toFixed(2)+'s"></span><span class="glare"></span><span class="tag">'+c.tier.split(' · ')[1].replace(' Variant Chase','').replace(' Foil Chase','').replace('24K Gold Serialized 001/100','24K Gold 001/100')+'</span>';
  t.addEventListener('click',function(){show(c,t);if(window.innerWidth<900)document.getElementById('card-inspector').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});});
  t.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(c,t);}});
  t.addEventListener('pointermove',function(e){var r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;t.classList.add('tilting');t.style.transform='rotateY('+((x-0.5)*18).toFixed(2)+'deg) rotateX('+((0.5-y)*18).toFixed(2)+'deg) translateZ(10px)';t.style.setProperty('--gx',(x*100)+'%');t.style.setProperty('--gy',(y*100)+'%');});
@@ -74,42 +74,5 @@ if(fx&&fx.getContext){var fc=fx.getContext('2d'),fw=0,fh=0,fd=Math.min(2,window.
   for(var m=K.length-1;m>=0;m--){var q=K[m];q.x+=q.vx*k;q.y+=q.vy*k;q.life+=k;var al=Math.max(0,1-q.life/q.max);fc.fillStyle='rgba('+q.c+','+(al*0.85).toFixed(3)+')';fc.fillRect(q.x,q.y,2,2);if(al<=0)K.splice(m,1);}
   requestAnimationFrame(ftick);}
  requestAnimationFrame(ftick);}
-/* stat count-ups */
-var cnt=document.querySelectorAll('.stat b[data-n]');
-if(cnt.length&&'IntersectionObserver' in window){var co=new IntersectionObserver(function(en){en.forEach(function(x){if(!x.isIntersecting)return;co.unobserve(x.target);var el=x.target,n=+el.getAttribute('data-n'),t0=performance.now(),dur=1100;el.classList.add('counting');
- (function step(t){var p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);var v=n===0?Math.round((1-e)*9):Math.round(e*n);el.textContent=v;if(p<1)requestAnimationFrame(step);else{el.textContent=n;el.classList.remove('counting');el.classList.add('pop');}})(t0);});},{threshold:0.5});
- cnt.forEach(function(e){co.observe(e);});}
-/* interactive Clash System HUD: 7 worlds, live phases, Contender Health thresholds */
-var NVW=[
- {id:'roboforce',n:'RoboForce',c:'Maxx 89',col:'White / Red',hex:'#2f7de1',syn:'RoboForce Clash cards Ready faster and swarm in tempo: every Ready Clash card powers the next attack.',u:['Once per turn, an attacking RoboForce Clash card gets +1 ATTACK.','Engage 2 resources: Ready target RoboForce Clash card.','Your RoboForce Clash cards gain Breakthrough.']},
- {id:'bikermice',n:'Biker Mice from Mars',c:'Throttle',col:'Red / White',hex:'#d9452b',syn:'Ride-and-strike aggression: the first Accessory you Attach each turn costs 1 less, and Superspeed riders hit right away.',u:['The first Accessory you Attach each turn costs 1 less.','Trigger - Attack: With an Accessory attached, draw 1 card.','Your Clash cards with an Accessory attached gain Superspeed.']},
- {id:'sectaurs',n:'Sectaurs',c:'Prince Dargon',col:'Green / White',hex:'#2fa65a',syn:'Bonded steeds: Attach Weapons and Relics to Sectaurs Clash cards for +2 ATTACK and Flight.',u:['Attach a Weapon or Relic: that card gets +2 ATTACK.','Sectaurs Clash cards with an Accessory attached gain Flight.','Your Sectaurs Clash cards gain Safeguard.']},
- {id:'powerlords',n:'Power Lords',c:'Adam Power // Lord Power',col:'Blue / White',hex:'#8a4fe0',syn:'Double-Sided control: flip into Lord Power and shut down Traps with Counter - Trap.',u:['Engage 3 resources: flip to Lord Power and Ready him.','Lord Power gains Undisputed.','Counter - Trap: Negate target Trap, then draw 1 card.']},
- {id:'moomesa',n:'C.O.W.-Boys of Moo Mesa',c:'Marshal Moo Montana',col:'White / Red',hex:'#e0a02a',syn:'Frontier justice: Ambush Clash cards strike first, and Safeguard deputies protect the posse.',u:['Your first Ambush Clash card each turn costs 1 less.','Your Clash cards gain Safeguard while Engaged.','Trigger - Enter: Ready target Clash card you control.']},
- {id:'garloo',n:'The Great Garloo',c:'The Great Garloo',col:'Green / White',hex:'#1fb8b0',syn:'The ultimate crossover: include cards from any NacelleVerse affiliation in your deck.',u:['Include cards from any NacelleVerse affiliation.','With 2+ affiliations in play, your Clash cards gain Interception.','Your Clash cards from 3+ affiliations get +1 DEFENSE.']},
- {id:'barnyard',n:'Barnyard Commandos',c:'Sergeant Woolly Pullover',col:'Red / Black',hex:'#d99a1e',syn:'Farmyard firepower: Close Combat squads deal direct damage to Engaged Clash cards.',u:['Your R.A.M.S. Clash cards gain Close Combat.','Trigger - Attack: Deal 2 damage to target Engaged Clash card.','Your Clash cards gain Temper.']}];
-var PH=[{n:'Expansion',s:'Ready · Draw · Resource',d:'Ready your Engaged cards, draw 1 card, and place any card face-up as a resource for its color.'},
- {n:'Primary',s:'Clash · Action · Accessory · Clashground',d:'Play Clash cards, Actions, Accessories, and a Clashground. Attach Weapons and Relics.'},
- {n:'Clash',s:'Attack · Counter · Obstruct · Clash Buff · Damage',d:'Engage attackers, answer with Counters, obstruct, trade Clash Buff Actions, then deal Damage.'},
- {n:'End of Turn',s:'Effects resolve · play passes',d:'End of Turn effects resolve, Contender Health thresholds check, and play passes.'}];
-var TH=[30,20,10];
-var hw=$('hud-worlds'),hpz=$('hud-phases'),hth=$('hud-thr');
-if(hw&&hpz&&hth){var wi=0,pi=0,hi=0,hudAuto=null,hudTouched=false;
- NVW.forEach(function(w,i){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.style.setProperty('--wc',w.hex);b.textContent=w.n.replace('C.O.W.-Boys of Moo Mesa','Moo Mesa').replace('Biker Mice from Mars','Biker Mice').replace('The Great Garloo','Garloo').replace('Barnyard Commandos','Barnyard');b.addEventListener('click',function(){take();wi=i;render(true);});hw.appendChild(b);});
- PH.forEach(function(p,i){var b=document.createElement('button');b.type='button';b.innerHTML='<b>'+p.n+'</b><small>'+p.s+'</small>';b.addEventListener('click',function(){take();pi=i;render();});hpz.appendChild(b);});
- TH.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-label','Set Contender Health to '+t);b.addEventListener('click',function(){take();hi=i;render();});hth.appendChild(b);});
- function take(){if(hudTouched)return;hudTouched=true;if(hudAuto){clearInterval(hudAuto);hudAuto=null;}$('hud-hint').textContent='You are in control · tap to explore';$('hud').classList.add('manual');}
- function render(swap){var w=NVW[wi];var hud=$('hud');hud.style.setProperty('--wc',w.hex);
-  hw.querySelectorAll('button').forEach(function(b,j){b.classList.toggle('on',j===wi);b.setAttribute('aria-selected',j===wi?'true':'false');});
-  hpz.querySelectorAll('button').forEach(function(b,j){b.classList.toggle('on',j===pi);b.classList.toggle('done',j<pi);});
-  hth.querySelectorAll('button').forEach(function(b,j){b.classList.toggle('on',j===hi);});
-  var img=$('hud-img');if(swap||img.getAttribute('data-w')!==w.id){img.classList.remove('flip');void img.offsetWidth;img.classList.add('flip');img.src='assets/worlds/'+w.id+'.webp';img.alt=w.c;img.setAttribute('data-w',w.id);}
-  $('hud-aff').textContent=w.n;$('hud-name').textContent=w.c;$('hud-colors').textContent='Contender · '+w.col;$('hud-syn').textContent=w.syn;
-  $('hud-step').innerHTML='<b>'+PH[pi].n+' Phase</b> '+PH[pi].d;
-  $('hud-hp').textContent=TH[hi];$('hud-bar').style.width=(TH[hi]/30*100)+'%';
-  var ul=$('hud-unlocks');ul.innerHTML='';w.u.forEach(function(t,j){var li=document.createElement('li');li.className=j<=hi?'on':'';li.innerHTML='<i>'+TH[j]+'</i><span>'+t+'</span>';ul.appendChild(li);});}
- function tickHud(){pi++;if(pi>=PH.length){pi=0;hi=(hi+1)%TH.length;wi=(wi+1)%NVW.length;render(true);}else render();}
- render(true);
- hudAuto=setInterval(function(){if(!hudTouched)tickHud();},reduce?3600:2200);}
 bindReveal();
 })();
